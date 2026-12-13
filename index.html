@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
+  <script>try{if(localStorage.getItem('presenly_theme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
   <base target="_top">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,10 +20,10 @@
     body { 
       font-family: 'Plus Jakarta Sans', sans-serif;
       background:
-        radial-gradient(ellipse 80% 60% at 0% 0%,   #1a000a 0%, transparent 60%),
-        radial-gradient(ellipse 60% 50% at 100% 0%,  #0a001a 0%, transparent 55%),
-        radial-gradient(ellipse 70% 60% at 50% 100%, #120008 0%, transparent 65%),
-        linear-gradient(160deg, #080008 0%, #0a0008 30%, #0d0010 60%, #050005 100%);
+        radial-gradient(ellipse 80% 60% at 0% 0%,   var(--bg-1a000a) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 100% 0%,  var(--bg-0a001a) 0%, transparent 55%),
+        radial-gradient(ellipse 70% 60% at 50% 100%, var(--bg-120008) 0%, transparent 65%),
+        linear-gradient(160deg, var(--bg-080008) 0%, var(--bg-0a0008) 30%, var(--bg-0d0010) 60%, var(--bg-050005) 100%);
       background-attachment: fixed;
       overscroll-behavior: none;
     }
@@ -64,8 +65,8 @@
 
     /* ── Scrollbar ─────────────────────────────────────────── */
     ::-webkit-scrollbar { width: 5px; height: 5px; }
-    ::-webkit-scrollbar-track { background: #0a0008; }
-    ::-webkit-scrollbar-thumb { background: linear-gradient(180deg,#ff2244,#b026ff); border-radius: 20px; }
+    ::-webkit-scrollbar-track { background: var(--bg-0a0008); }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(180deg,var(--bg-ff2244),var(--bg-b026ff)); border-radius: 20px; }
 
     /* ── Wheel ─────────────────────────────────────────────── */
     #wheelCanvas { display: block; margin: 0 auto; border-radius: 50%; cursor: pointer; }
@@ -73,164 +74,164 @@
       width: 0; height: 0;
       border-left: 14px solid transparent;
       border-right: 14px solid transparent;
-      border-bottom: 32px solid #ff2244;
-      filter: drop-shadow(0 2px 12px #ff224480);
+      border-bottom: 32px solid var(--bd-ff2244);
+      filter: drop-shadow(0 2px 12px var(--sh-ff224480));
       margin: 0 auto;
     }
 
     /* ── Timer pulse ───────────────────────────────────────── */
     @keyframes timerPulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.04)} }
-    .timer-urgent { animation: timerPulse 0.5s infinite; color: #ff2244 !important; border-color: #ff224440 !important; }
+    .timer-urgent { animation: timerPulse 0.5s infinite; color: var(--fg-ff2244) !important; border-color: var(--bd-ff224440) !important; }
 
     /* ── Jurnal panel collapse ─────────────────────────────── */
     #jurnalPanelBody { will-change: max-height, opacity; }
 
     /* ── Kalkulator tombol ─────────────────────────────────── */
     .kalc-num {
-      background: #0d0d18; border: 1px solid #2a1a3a; color: #e2e8f0;
+      background: var(--bg-0d0d18); border: 1px solid var(--bd-2a1a3a); color: var(--fg-e2e8f0);
       font-size: 1.25rem; font-weight: 800; border-radius: 0.875rem;
       padding: 1.1rem 0; cursor: pointer; transition: background 0.1s, transform 0.08s, box-shadow 0.1s;
       display: flex; align-items: center; justify-content: center;
     }
-    .kalc-num:active { background: #1a1028; transform: scale(0.93); box-shadow: 0 0 10px #b026ff30; }
+    .kalc-num:active { background: var(--bg-1a1028); transform: scale(0.93); box-shadow: 0 0 10px var(--sh-b026ff30); }
     .kalc-op {
-      background: #0d001a; border: 1px solid #b026ff60; color: #d580ff;
+      background: var(--bg-0d001a); border: 1px solid var(--bd-b026ff60); color: var(--fg-d580ff);
       font-size: 1.4rem; font-weight: 900; border-radius: 0.875rem;
       padding: 1.1rem 0; cursor: pointer; transition: background 0.1s, transform 0.08s, box-shadow 0.1s;
       display: flex; align-items: center; justify-content: center;
     }
-    .kalc-op:active { background: #1a0030; transform: scale(0.93); box-shadow: 0 0 14px #b026ff50; }
+    .kalc-op:active { background: var(--bg-1a0030); transform: scale(0.93); box-shadow: 0 0 14px var(--sh-b026ff50); }
     .kalc-fn {
-      background: #1a0008; border: 1px solid #ff224460; color: #ff8099;
+      background: var(--bg-1a0008); border: 1px solid var(--bd-ff224460); color: var(--fg-ff8099);
       font-size: 1rem; font-weight: 800; border-radius: 0.875rem;
       padding: 1.1rem 0; cursor: pointer; transition: background 0.1s, transform 0.08s, box-shadow 0.1s;
       display: flex; align-items: center; justify-content: center;
     }
-    .kalc-fn:active { background: #2a0010; transform: scale(0.93); box-shadow: 0 0 14px #ff224450; }
+    .kalc-fn:active { background: var(--bg-2a0010); transform: scale(0.93); box-shadow: 0 0 14px var(--sh-ff224450); }
     .kalc-sci {
-      background: #001218; border: 1px solid #00d4ff40; color: #00d4ff;
+      background: var(--bg-001218); border: 1px solid var(--bd-00d4ff40); color: var(--fg-00d4ff);
       font-size: 0.95rem; font-weight: 800; border-radius: 0.875rem;
       padding: 1.1rem 0; cursor: pointer; transition: background 0.1s, transform 0.08s, box-shadow 0.1s;
       display: flex; align-items: center; justify-content: center;
     }
-    .kalc-sci:active { background: #002030; transform: scale(0.93); box-shadow: 0 0 14px #00d4ff40; }
+    .kalc-sci:active { background: var(--bg-002030); transform: scale(0.93); box-shadow: 0 0 14px var(--sh-00d4ff40); }
     .kalc-eq {
-      background: linear-gradient(135deg, #ff2244, #b026ff);
-      border: none; color: #fff;
+      background: linear-gradient(135deg, var(--bg-ff2244), var(--bg-b026ff));
+      border: none; color: var(--fg-fff);
       font-size: 1.5rem; font-weight: 900; border-radius: 0.875rem;
       padding: 1.1rem 0; cursor: pointer; transition: filter 0.1s, transform 0.08s;
       display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 4px 24px #ff224450;
+      box-shadow: 0 4px 24px var(--sh-ff224450);
     }
     .kalc-eq:active { filter: brightness(1.25); transform: scale(0.93); }
 
     /* ══ CYBERPUNK / NEON NOIR DESIGN SYSTEM ═══════════════════ */
 
     /* Neon glow text utility */
-    .neon-red   { color: #ff2244; text-shadow: 0 0 10px #ff224470; }
-    .neon-purple{ color: #b026ff; text-shadow: 0 0 10px #b026ff70; }
-    .neon-blue  { color: #00d4ff; text-shadow: 0 0 10px #00d4ff70; }
-    .neon-mint  { color: #00ffb3; text-shadow: 0 0 10px #00ffb370; }
-    .neon-yellow{ color: #ffe600; text-shadow: 0 0 10px #ffe60070; }
+    .neon-red   { color: var(--fg-ff2244); text-shadow: 0 0 10px var(--sh-ff224470); }
+    .neon-purple{ color: var(--fg-b026ff); text-shadow: 0 0 10px var(--sh-b026ff70); }
+    .neon-blue  { color: var(--fg-00d4ff); text-shadow: 0 0 10px var(--sh-00d4ff70); }
+    .neon-mint  { color: var(--fg-00ffb3); text-shadow: 0 0 10px var(--sh-00ffb370); }
+    .neon-yellow{ color: var(--fg-ffe600); text-shadow: 0 0 10px var(--sh-ffe60070); }
 
     /* Panel / card surfaces */
     .cyber-panel {
-      background: #08000f;
-      border: 1px solid #ff224420;
+      background: var(--bg-08000f);
+      border: 1px solid var(--bd-ff224420);
       border-radius: 1.5rem;
-      box-shadow: 0 4px 40px #ff224408, inset 0 1px 0 #ffffff05;
+      box-shadow: 0 4px 40px var(--sh-ff224408), inset 0 1px 0 var(--sh-ffffff05);
     }
     .cyber-panel-purple {
-      background: #08000f;
-      border: 1px solid #b026ff25;
+      background: var(--bg-08000f);
+      border: 1px solid var(--bd-b026ff25);
       border-radius: 1.5rem;
-      box-shadow: 0 4px 32px #b026ff08, inset 0 1px 0 #ffffff05;
+      box-shadow: 0 4px 32px var(--sh-b026ff08), inset 0 1px 0 var(--sh-ffffff05);
     }
 
     /* Modal backdrop + box */
     .cyber-modal-backdrop {
-      background: rgba(0,0,0,0.88);
+      background: var(--bg-rgba0x0x0x0p88);
       backdrop-filter: blur(10px);
     }
     .cyber-modal {
-      background: linear-gradient(160deg, #0d0018 0%, #080010 60%, #0a0008 100%);
-      border: 1px solid #ff224430;
+      background: linear-gradient(160deg, var(--bg-0d0018) 0%, var(--bg-080010) 60%, var(--bg-0a0008) 100%);
+      border: 1px solid var(--bd-ff224430);
       border-radius: 1.5rem;
-      box-shadow: 0 0 60px #ff224418, 0 0 120px #b026ff12, inset 0 1px 0 #ffffff06;
+      box-shadow: 0 0 60px var(--sh-ff224418), 0 0 120px var(--sh-b026ff12), inset 0 1px 0 var(--sh-ffffff06);
     }
 
     /* Input / select / textarea fields */
     .cyber-input {
-      background: #0d0018;
-      border: 1px solid #b026ff30;
+      background: var(--bg-0d0018);
+      border: 1px solid var(--bd-b026ff30);
       border-radius: 0.75rem;
-      color: #e2e8f0;
+      color: var(--fg-e2e8f0);
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
     .cyber-input:focus {
       outline: none;
-      border-color: #b026ff;
-      box-shadow: 0 0 0 2px #b026ff20;
+      border-color: var(--bd-b026ff);
+      box-shadow: 0 0 0 2px var(--sh-b026ff20);
     }
 
     /* Primary neon button */
     .cyber-btn-primary {
-      background: linear-gradient(135deg, #ff2244, #b026ff);
-      color: #fff;
+      background: linear-gradient(135deg, var(--bg-ff2244), var(--bg-b026ff));
+      color: var(--fg-fff);
       font-weight: 900;
       border: none;
       border-radius: 0.75rem;
-      box-shadow: 0 0 20px #ff224440, 0 0 40px #b026ff18;
+      box-shadow: 0 0 20px var(--sh-ff224440), 0 0 40px var(--sh-b026ff18);
       transition: filter 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
     }
     .cyber-btn-primary:hover {
       filter: brightness(1.15);
-      box-shadow: 0 0 28px #ff224455, 0 0 56px #b026ff28;
+      box-shadow: 0 0 28px var(--sh-ff224455), 0 0 56px var(--sh-b026ff28);
     }
 
     /* Secondary/ghost button */
     .cyber-btn-ghost {
       background: transparent;
-      border: 1px solid #b026ff35;
-      color: #b026ffcc;
+      border: 1px solid var(--bd-b026ff35);
+      color: var(--fg-b026ffcc);
       border-radius: 0.75rem;
       transition: border-color 0.15s, color 0.15s, box-shadow 0.15s;
     }
     .cyber-btn-ghost:hover {
-      border-color: #b026ff;
-      color: #d580ff;
-      box-shadow: 0 0 10px #b026ff25;
+      border-color: var(--bd-b026ff);
+      color: var(--fg-d580ff);
+      box-shadow: 0 0 10px var(--sh-b026ff25);
     }
 
     /* Divider lines */
-    .cyber-divider { border-color: #ff224418; }
+    .cyber-divider { border-color: var(--bd-ff224418); }
 
     /* Table header */
     .cyber-thead {
-      background: #0d000f90;
-      border-bottom: 1px solid #ff224420;
-      color: #00d4ff80;
+      background: var(--bg-0d000f90);
+      border-bottom: 1px solid var(--bd-ff224420);
+      color: var(--fg-00d4ff80);
     }
 
     /* Row alternating */
     .cyber-row {
-      border-bottom: 1px solid #ff224410;
+      border-bottom: 1px solid var(--bd-ff224410);
       transition: background 0.1s;
     }
-    .cyber-row:hover { background: #ff224406; }
+    .cyber-row:hover { background: var(--bg-ff224406); }
 
     /* Badge / chip */
-    .cyber-badge-red    { background:#ff224415; color:#ff8099; border:1px solid #ff224430; border-radius:0.5rem; padding:2px 8px; font-size:0.65rem; font-weight:800; }
-    .cyber-badge-purple { background:#b026ff15; color:#d580ff; border:1px solid #b026ff30; border-radius:0.5rem; padding:2px 8px; font-size:0.65rem; font-weight:800; }
-    .cyber-badge-blue   { background:#00d4ff12; color:#00d4ff; border:1px solid #00d4ff30; border-radius:0.5rem; padding:2px 8px; font-size:0.65rem; font-weight:800; }
-    .cyber-badge-mint   { background:#00ffb312; color:#00ffb3; border:1px solid #00ffb330; border-radius:0.5rem; padding:2px 8px; font-size:0.65rem; font-weight:800; }
+    .cyber-badge-red    { background:var(--bg-ff224415); color:var(--fg-ff8099); border:1px solid var(--bd-ff224430); border-radius:0.5rem; padding:2px 8px; font-size:0.65rem; font-weight:800; }
+    .cyber-badge-purple { background:var(--bg-b026ff15); color:var(--fg-d580ff); border:1px solid var(--bd-b026ff30); border-radius:0.5rem; padding:2px 8px; font-size:0.65rem; font-weight:800; }
+    .cyber-badge-blue   { background:var(--bg-00d4ff12); color:var(--fg-00d4ff); border:1px solid var(--bd-00d4ff30); border-radius:0.5rem; padding:2px 8px; font-size:0.65rem; font-weight:800; }
+    .cyber-badge-mint   { background:var(--bg-00ffb312); color:var(--fg-00ffb3); border:1px solid var(--bd-00ffb330); border-radius:0.5rem; padding:2px 8px; font-size:0.65rem; font-weight:800; }
 
     /* Scan-line subtle effect on header */
     #siteHeader::after {
       content: '';
       position: absolute;
       inset: 0;
-      background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,34,68,0.015) 2px, rgba(255,34,68,0.015) 4px);
+      background: repeating-linear-gradient(0deg, transparent, transparent 2px, var(--bg-rgba255x34x68x0p015) 2px, var(--bg-rgba255x34x68x0p015) 4px);
       pointer-events: none;
       border-radius: inherit;
     }
@@ -238,36 +239,50 @@
     /* Presensi radio buttons */
     .absen-radio-wrap { display:flex; justify-content:center; align-items:center; padding:4px; border-radius:0.875rem; width:100%; }
     .absen-radio-wrap input[type=radio] { display:none; }
-    .absen-radio-wrap input:checked + .absen-label-H { background:#00ffb322; color:#00ffb3; border-color:#00ffb360; text-shadow:0 0 8px #00ffb360; }
-    .absen-radio-wrap input:checked + .absen-label-S { background:#ffe60022; color:#ffe600; border-color:#ffe60060; text-shadow:0 0 8px #ffe60060; }
-    .absen-radio-wrap input:checked + .absen-label-I { background:#00d4ff22; color:#00d4ff; border-color:#00d4ff60; text-shadow:0 0 8px #00d4ff60; }
-    .absen-radio-wrap input:checked + .absen-label-A { background:#ff224422; color:#ff2244; border-color:#ff224460; text-shadow:0 0 8px #ff224460; }
-    .absen-radio-wrap input:checked + .absen-label-B { background:#b026ff22; color:#b026ff; border-color:#b026ff60; text-shadow:0 0 8px #b026ff60; }
+    .absen-radio-wrap input:checked + .absen-label-H { background:var(--bg-00ffb322); color:var(--fg-00ffb3); border-color:var(--bd-00ffb360); text-shadow:0 0 8px var(--sh-00ffb360); }
+    .absen-radio-wrap input:checked + .absen-label-S { background:var(--bg-ffe60022); color:var(--fg-ffe600); border-color:var(--bd-ffe60060); text-shadow:0 0 8px var(--sh-ffe60060); }
+    .absen-radio-wrap input:checked + .absen-label-I { background:var(--bg-00d4ff22); color:var(--fg-00d4ff); border-color:var(--bd-00d4ff60); text-shadow:0 0 8px var(--sh-00d4ff60); }
+    .absen-radio-wrap input:checked + .absen-label-A { background:var(--bg-ff224422); color:var(--fg-ff2244); border-color:var(--bd-ff224460); text-shadow:0 0 8px var(--sh-ff224460); }
+    .absen-radio-wrap input:checked + .absen-label-B { background:var(--bg-b026ff22); color:var(--fg-b026ff); border-color:var(--bd-b026ff60); text-shadow:0 0 8px var(--sh-b026ff60); }
     .absen-label {
       display:flex; align-items:center; justify-content:center;
       font-weight:900; font-size:0.75rem; border-radius:0.6rem;
       padding:0.5rem 0; cursor:pointer; border:1px solid transparent;
-      color:#444; transition:all 0.15s ease; flex:1; text-align:center;
+      color:var(--fg-444); transition:all 0.15s ease; flex:1; text-align:center;
     }
 
+:root{color-scheme:dark;--bg-1a000a:#1a000a;--bg-0a001a:#0a001a;--bg-120008:#120008;--bg-080008:#080008;--bg-0a0008:#0a0008;--bg-0d0010:#0d0010;--bg-050005:#050005;--bg-ff2244:#ff2244;--bg-b026ff:#b026ff;--bd-ff2244:#ff2244;--sh-ff224480:#ff224480;--fg-ff2244:#ff2244;--bd-ff224440:#ff224440;--bg-0d0d18:#0d0d18;--bd-2a1a3a:#2a1a3a;--fg-e2e8f0:#e2e8f0;--bg-1a1028:#1a1028;--sh-b026ff30:#b026ff30;--bg-0d001a:#0d001a;--bd-b026ff60:#b026ff60;--fg-d580ff:#d580ff;--bg-1a0030:#1a0030;--sh-b026ff50:#b026ff50;--bg-1a0008:#1a0008;--bd-ff224460:#ff224460;--fg-ff8099:#ff8099;--bg-2a0010:#2a0010;--sh-ff224450:#ff224450;--bg-001218:#001218;--bd-00d4ff40:#00d4ff40;--fg-00d4ff:#00d4ff;--bg-002030:#002030;--sh-00d4ff40:#00d4ff40;--fg-fff:#fff;--sh-ff224470:#ff224470;--fg-b026ff:#b026ff;--sh-b026ff70:#b026ff70;--sh-00d4ff70:#00d4ff70;--fg-00ffb3:#00ffb3;--sh-00ffb370:#00ffb370;--fg-ffe600:#ffe600;--sh-ffe60070:#ffe60070;--bg-08000f:#08000f;--bd-ff224420:#ff224420;--sh-ff224408:#ff224408;--sh-ffffff05:#ffffff05;--bd-b026ff25:#b026ff25;--sh-b026ff08:#b026ff08;--bg-rgba0x0x0x0p88:rgba(0,0,0,0.88);--bg-0d0018:#0d0018;--bg-080010:#080010;--bd-ff224430:#ff224430;--sh-ff224418:#ff224418;--sh-b026ff12:#b026ff12;--sh-ffffff06:#ffffff06;--bd-b026ff30:#b026ff30;--bd-b026ff:#b026ff;--sh-b026ff20:#b026ff20;--sh-ff224440:#ff224440;--sh-b026ff18:#b026ff18;--sh-ff224455:#ff224455;--sh-b026ff28:#b026ff28;--bd-b026ff35:#b026ff35;--fg-b026ffcc:#b026ffcc;--sh-b026ff25:#b026ff25;--bd-ff224418:#ff224418;--bg-0d000f90:#0d000f90;--fg-00d4ff80:#00d4ff80;--bd-ff224410:#ff224410;--bg-ff224406:#ff224406;--bg-ff224415:#ff224415;--bg-b026ff15:#b026ff15;--bg-00d4ff12:#00d4ff12;--bd-00d4ff30:#00d4ff30;--bg-00ffb312:#00ffb312;--bd-00ffb330:#00ffb330;--bg-rgba255x34x68x0p015:rgba(255,34,68,0.015);--bg-00ffb322:#00ffb322;--bd-00ffb360:#00ffb360;--sh-00ffb360:#00ffb360;--bg-ffe60022:#ffe60022;--bd-ffe60060:#ffe60060;--sh-ffe60060:#ffe60060;--bg-00d4ff22:#00d4ff22;--bd-00d4ff60:#00d4ff60;--sh-00d4ff60:#00d4ff60;--bg-ff224422:#ff224422;--sh-ff224460:#ff224460;--bg-b026ff22:#b026ff22;--sh-b026ff60:#b026ff60;--fg-444:#444;--bd-ff224422:#ff224422;--sh-ff224415:#ff224415;--sh-ff224420:#ff224420;--bg-00d4ff:#00d4ff;--bg-fff:#fff;--bg-ff8099:#ff8099;--bg-00d4ff10:#00d4ff10;--sh-00d4ff15:#00d4ff15;--bg-00ffb3:#00ffb3;--sh-00ffb3:#00ffb3;--bg-0a0010:#0a0010;--bd-ff224425:#ff224425;--sh-ff224410:#ff224410;--bd-b026ff40:#b026ff40;--bg-0a000f:#0a000f;--sh-b026ff10:#b026ff10;--bd-b026ff20:#b026ff20;--sh-ffe60080:#ffe60080;--fg-b026ff60:#b026ff60;--fg-888:#888;--bd-ffe60030:#ffe60030;--bd-ff660030:#ff660030;--fg-ff6600:#ff6600;--sh-ff660070:#ff660070;--bd-7755ff30:#7755ff30;--fg-7755ff:#7755ff;--sh-7755ff70:#7755ff70;--fg-ff224440:#ff224440;--fg-ff224480:#ff224480;--fg-b026ff40:#b026ff40;--fg-b026ff30:#b026ff30;--bg-0d000f60:#0d000f60;--sh-ff224445:#ff224445;--fg-ff224490:#ff224490;--fg-b026ff90:#b026ff90;--fg-ffe60050:#ffe60050;--bd-ffe60025:#ffe60025;--fg-555:#555;--fg-00ffb390:#00ffb390;--fg-00ffb360:#00ffb360;--bd-00ffb325:#00ffb325;--fg-050012:#050012;--sh-00ffb340:#00ffb340;--fg-00d4ff90:#00d4ff90;--fg-ffe60090:#ffe60090;--fg-ff224430:#ff224430;--bd-ff224415:#ff224415;--fg-ff224450:#ff224450;--bd-00d4ff20:#00d4ff20;--bg-0d000f:#0d000f;--bg-001a0a:#001a0a;--bd-00ffb340:#00ffb340;--bg-1a0018:#1a0018;--bd-00ffb320:#00ffb320;--bd-00d4ff25:#00d4ff25;--fg-b026ff50:#b026ff50;--fg-00d4ff40:#00d4ff40;--fg-ffe60070:#ffe60070;--sh-ffe60050:#ffe60050;--bg-ffb02015:#ffb02015;--bd-ffb02040:#ffb02040;--sh-ff224435:#ff224435;--bd-00d4ff:#00d4ff;--sh-00d4ff30:#00d4ff30;--bd-00ffb3:#00ffb3;--sh-00ffb330:#00ffb330;--bd-ffe600:#ffe600;--sh-ffe60030:#ffe60030;--bd-ff6600:#ff6600;--sh-ff660030:#ff660030;--bd-7755ff:#7755ff;--sh-7755ff30:#7755ff30;--bd-00ffb350:#00ffb350;--bd-ff224450:#ff224450;--bd-b026ff50:#b026ff50;}
+html.light{color-scheme:light;--bg-1a000a:#ffffff;--bg-0a001a:#ffffff;--bg-120008:#ffffff;--bg-080008:#ffffff;--bg-0a0008:#ffffff;--bg-0d0010:#f5f7fc;--bg-050005:#ffffff;--bg-ff2244:#ff2244;--bg-b026ff:#b026ff;--bd-ff2244:#d92642ff;--sh-ff224480:#1f29591a;--fg-ff2244:#cb102dff;--bd-ff224440:#d9264240;--bg-0d0d18:#f5f7fc;--bd-2a1a3a:#dbe0ee;--fg-e2e8f0:#334155;--bg-1a1028:#ffffff;--sh-b026ff30:#1f29590c;--bg-0d001a:#f5f7fc;--bd-b026ff60:#9826d960;--fg-d580ff:#8d10cbff;--bg-1a0030:#ffffff;--sh-b026ff50:#1f295914;--bg-1a0008:#f5f7fc;--bd-ff224460:#d9264260;--fg-ff8099:#cb1035ff;--bg-2a0010:#ffffff;--sh-ff224450:#1f295914;--bg-001218:#f5f7fc;--bd-00d4ff40:#26bbd940;--fg-00d4ff:#0c7c92ff;--bg-002030:#ffffff;--sh-00d4ff40:#1f295910;--fg-fff:#fff;--sh-ff224470:#1f29591a;--fg-b026ff:#8710cbff;--sh-b026ff70:#1f29591a;--sh-00d4ff70:#1f29591a;--fg-00ffb3:#0a7f5cff;--sh-00ffb370:#1f29591a;--fg-ffe600:#897c0bff;--sh-ffe60070:#1f29591a;--bg-08000f:#ffffff;--bd-ff224420:#d9264233;--sh-ff224408:#1f295902;--sh-ffffff05:#1f295901;--bd-b026ff25:#9826d933;--sh-b026ff08:#1f295902;--bg-rgba0x0x0x0p88:#eef1f8e0;--bg-0d0018:#f5f7fc;--bg-080010:#ffffff;--bd-ff224430:#d9264233;--sh-ff224418:#1f295906;--sh-b026ff12:#1f295904;--sh-ffffff06:#1f295902;--bd-b026ff30:#9826d933;--bd-b026ff:#9826d9ff;--sh-b026ff20:#1f295908;--sh-ff224440:#1f295910;--sh-b026ff18:#1f295906;--sh-ff224455:#1f295915;--sh-b026ff28:#1f29590a;--bd-b026ff35:#9826d935;--fg-b026ffcc:#8710cbcc;--sh-b026ff25:#1f295909;--bd-ff224418:#d9264233;--bg-0d000f90:#eef1f8b2;--fg-00d4ff80:#0c7c92cc;--bd-ff224410:#d9264233;--bg-ff224406:#ff224406;--bg-ff224415:#ff224415;--bg-b026ff15:#b026ff15;--bg-00d4ff12:#00d4ff12;--bd-00d4ff30:#26bbd933;--bg-00ffb312:#00ffb312;--bd-00ffb330:#26d9a433;--bg-rgba255x34x68x0p015:rgba(255,34,68,0.015);--bg-00ffb322:#00ffb322;--bd-00ffb360:#26d9a460;--sh-00ffb360:#1f295918;--bg-ffe60022:#ffe60022;--bd-ffe60060:#d9c72660;--sh-ffe60060:#1f295918;--bg-00d4ff22:#00d4ff22;--bd-00d4ff60:#26bbd960;--sh-00d4ff60:#1f295918;--bg-ff224422:#ff224422;--sh-ff224460:#1f295918;--bg-b026ff22:#b026ff22;--sh-b026ff60:#1f295918;--fg-444:#64748b;--bd-ff224422:#d9264233;--sh-ff224415:#1f295905;--sh-ff224420:#1f295908;--bg-00d4ff:#00d4ff;--bg-fff:#fff;--bg-ff8099:#ff8099;--bg-00d4ff10:#00d4ff10;--sh-00d4ff15:#1f295905;--bg-00ffb3:#00ffb3;--sh-00ffb3:#1f29591a;--bg-0a0010:#ffffff;--bd-ff224425:#d9264233;--sh-ff224410:#1f295904;--bd-b026ff40:#9826d940;--bg-0a000f:#f5f7fc;--sh-b026ff10:#1f295904;--bd-b026ff20:#9826d933;--sh-ffe60080:#1f29591a;--fg-b026ff60:#8710cbcc;--fg-888:#64748b;--bd-ffe60030:#d9c72633;--bd-ff660030:#d96e2633;--fg-ff6600:#cb5b10ff;--sh-ff660070:#1f29591a;--bd-7755ff30:#4a26d933;--fg-7755ff:#3610cbff;--sh-7755ff70:#1f29591a;--fg-ff224440:#cb102dcc;--fg-ff224480:#cb102dcc;--fg-b026ff40:#8710cbcc;--fg-b026ff30:#8710cbcc;--bg-0d000f60:#eef1f8b2;--sh-ff224445:#1f295911;--fg-ff224490:#cb102dcc;--fg-b026ff90:#8710cbcc;--fg-ffe60050:#897c0bcc;--bd-ffe60025:#d9c72633;--fg-555:#64748b;--fg-00ffb390:#0a7f5ccc;--fg-00ffb360:#0a7f5ccc;--bd-00ffb325:#26d9a433;--fg-050012:#050012;--sh-00ffb340:#1f295910;--fg-00d4ff90:#0c7c92cc;--fg-ffe60090:#897c0bcc;--fg-ff224430:#cb102dcc;--bd-ff224415:#d9264233;--fg-ff224450:#cb102dcc;--bd-00d4ff20:#26bbd933;--bg-0d000f:#ffffff;--bg-001a0a:#ffffff;--bd-00ffb340:#26d9a440;--bg-1a0018:#ffffff;--bd-00ffb320:#26d9a433;--bd-00d4ff25:#26bbd933;--fg-b026ff50:#8710cbcc;--fg-00d4ff40:#0c7c92cc;--fg-ffe60070:#897c0bcc;--sh-ffe60050:#1f295914;--bg-ffb02015:#ffb02015;--bd-ffb02040:#d99a2640;--sh-ff224435:#1f29590d;--bd-00d4ff:#26bbd9ff;--sh-00d4ff30:#1f29590c;--bd-00ffb3:#26d9a4ff;--sh-00ffb330:#1f29590c;--bd-ffe600:#d9c726ff;--sh-ffe60030:#1f29590c;--bd-ff6600:#d96e26ff;--sh-ff660030:#1f29590c;--bd-7755ff:#4a26d9ff;--sh-7755ff30:#1f29590c;--bd-00ffb350:#26d9a450;--bd-ff224450:#d9264250;--bd-b026ff50:#9826d950;--color-slate-100:#1e293b;--color-slate-200:#273449;--color-slate-300:#3b4a61;--color-slate-400:#526077;--color-slate-500:#64748b;--color-slate-600:#748197;--color-slate-800:#e2e8f0;--color-slate-900:#f5f7fc;--color-slate-950:#eef1f8;--color-red-200:#b91c1c;--color-red-300:#b91c1c;--color-red-400:#c42121;--color-blue-200:#1d4ed8;--color-blue-300:#1d4ed8;--color-blue-400:#2158d0;--color-emerald-200:#047857;--color-emerald-300:#047857;--color-emerald-400:#067a5a;--color-yellow-200:#854d0e;--color-yellow-300:#854d0e;--color-yellow-400:#8f5a0a;--color-purple-200:#7e22ce;--color-purple-300:#7e22ce;--color-purple-400:#8429d0;--color-orange-200:#c2410c;--color-orange-300:#c2410c;--color-orange-400:#c2480c;--color-sky-200:#0369a1;--color-sky-300:#0369a1;--color-sky-400:#0572a8;--color-indigo-200:#4338ca;--color-indigo-300:#4338ca;--color-indigo-400:#4840d2;--color-cyan-200:#0e7490;--color-cyan-300:#0e7490;--color-cyan-400:#0e7490;--color-amber-200:#92400e;--color-amber-300:#92400e;--color-amber-400:#9a4b0c;}
+html.light body{background:linear-gradient(160deg,#f3f5fc 0%,#eef2fb 50%,#f7f3fb 100%) fixed;color:#1e293b}
+html.light *{text-shadow:none!important}
+html.light #siteHeader{background:#ffffffee!important}
+html.light #siteHeader h1{background:linear-gradient(90deg,#1e293b,#6d28d9,#0369a1)!important;-webkit-background-clip:text!important}
+html.light #siteHeader::after{display:none}
+html.light .bg-black\/20,html.light .bg-black\/30,html.light .bg-black\/40,html.light .bg-black\/60{background-color:#f4f6fb}
+html.light .bg-black,html.light .bg-black\/90{background-color:#fff}
+html.light .text-white:not([class*="gradient"]):not([style*="gradient"]):not([class*="bg-emerald-"]):not([class*="bg-red-"]):not([class*="bg-orange-"]):not([class*="bg-sky-"]):not([class*="bg-yellow-"]):not([style*="background"]):not(:is([class*="gradient"],[style*="gradient"]) *){color:#1e293b}
+html.light ::-webkit-scrollbar-track{background:#e8ebf4}
   </style>
 </head>
 <body class="text-slate-100/90 antialiased min-h-screen flex flex-col justify-between">
 
-  <header id="siteHeader" class="border-b border-red-500/20 bg-black/90 backdrop-blur-md px-4 sm:px-6 py-4 shadow-xl shadow-red-950/30" style="border-bottom:1px solid #ff224422;box-shadow:0 4px 32px #ff224415,0 1px 0 #ff224420;">
+  <header id="siteHeader" class="border-b border-red-500/20 bg-black/90 backdrop-blur-md px-4 sm:px-6 py-4 shadow-xl shadow-red-950/30" style="border-bottom:1px solid var(--bd-ff224422);box-shadow:0 4px 32px var(--sh-ff224415),0 1px 0 var(--sh-ff224420);">
     <div class="max-w-7xl mx-auto flex justify-between items-center">
       <div class="flex items-center space-x-3">
-        <div class="text-white p-2.5 rounded-xl flex items-center justify-center" style="background:linear-gradient(135deg,#ff2244,#b026ff,#00d4ff);box-shadow:0 0 18px #ff224450,0 0 32px #b026ff30;">
+        <div class="text-white p-2.5 rounded-xl flex items-center justify-center" style="background:linear-gradient(135deg,var(--bg-ff2244),var(--bg-b026ff),var(--bg-00d4ff));box-shadow:0 0 18px var(--sh-ff224450),0 0 32px var(--sh-b026ff30);">
           <span class="material-icons-sharp text-xl font-bold">auto_stories</span>
         </div>
         <div>
-          <h1 class="text-xl font-extrabold tracking-tight" style="background:linear-gradient(90deg,#fff 0%,#ff8099 40%,#00d4ff 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Presenly</h1>
-          <p class="text-[10px] font-bold tracking-widest uppercase" style="color:#b026ff;">Presence & Grade System</p>
+          <h1 class="text-xl font-extrabold tracking-tight" style="background:linear-gradient(90deg,var(--bg-fff) 0%,var(--bg-ff8099) 40%,var(--bg-00d4ff) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Presenly</h1>
+          <p class="text-[10px] font-bold tracking-widest uppercase" style="color:var(--fg-b026ff);">Presence & Grade System</p>
         </div>
       </div>
       <div class="flex items-center gap-2">
-        <span class="text-xs font-bold flex items-center gap-1.5 px-3 py-1.5 rounded-xl" style="color:#00d4ff;background:#00d4ff10;border:1px solid #00d4ff30;box-shadow:0 0 10px #00d4ff15;">
-          <span class="w-1.5 h-1.5 rounded-full animate-pulse" style="background:#00ffb3;box-shadow:0 0 6px #00ffb3;"></span>
+        <button type="button" id="btnTema" onclick="toggleTema()" title="Ganti mode terang / gelap" aria-label="Ganti mode terang / gelap" class="flex items-center justify-center w-8 h-8 rounded-xl cursor-pointer" style="border:1px solid #8b7cf660;background:#8b7cf615;">
+          <span id="ikonTema" class="material-icons-sharp text-base" style="color:var(--ikon-tema,#ffe600)">light_mode</span>
+        </button>
+        <span class="text-xs font-bold flex items-center gap-1.5 px-3 py-1.5 rounded-xl" style="color:var(--fg-00d4ff);background:var(--bg-00d4ff10);border:1px solid var(--bd-00d4ff30);box-shadow:0 0 10px var(--sh-00d4ff15);">
+          <span class="w-1.5 h-1.5 rounded-full animate-pulse" style="background:var(--bg-00ffb3);box-shadow:0 0 6px var(--sh-00ffb3);"></span>
           <span>Siswa: <span id="jumlahSiswa">0</span></span>
         </span>
       </div>
@@ -276,20 +291,20 @@
 
   <main id="mainContent" class="max-w-7xl mx-auto w-full px-4 sm:px-6 my-4 sm:my-6 flex flex-col gap-6 flex-grow">
     
-    <section class="rounded-2xl p-3 shadow-2xl flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4" style="background:#0a0010;border:1px solid #ff224425;box-shadow:0 4px 32px #ff224410;">
+    <section class="rounded-2xl p-3 shadow-2xl flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4" style="background:var(--bg-0a0010);border:1px solid var(--bd-ff224425);box-shadow:0 4px 32px var(--sh-ff224410);">
       <div class="relative w-full md:w-auto md:min-w-[200px]">
-        <select id="dropdownKelas" onchange="loadSiswa()" class="w-full rounded-xl pl-4 pr-10 py-2.5 text-xs font-bold focus:outline-none transition-all appearance-none cursor-pointer" style="background:#0d0018;border:1px solid #b026ff40;color:#e2e8f0;" onfocus="this.style.borderColor='#ff2244'" onblur="this.style.borderColor='#b026ff40'">
+        <select id="dropdownKelas" onchange="loadSiswa()" class="w-full rounded-xl pl-4 pr-10 py-2.5 text-xs font-bold focus:outline-none transition-all appearance-none cursor-pointer" style="background:var(--bg-0d0018);border:1px solid var(--bd-b026ff40);color:var(--fg-e2e8f0);" onfocus="this.style.borderColor='var(--bd-ff2244)'" onblur="this.style.borderColor='var(--bd-b026ff40)'">
           <option value="">-- Tentukan Kelas --</option>
         </select>
-        <span class="material-icons-sharp absolute right-3 top-2.5 text-lg pointer-events-none" style="color:#b026ff;">expand_more</span>
+        <span class="material-icons-sharp absolute right-3 top-2.5 text-lg pointer-events-none" style="color:var(--fg-b026ff);">expand_more</span>
       </div>
 
-      <div class="flex p-1 rounded-xl w-full md:w-auto" style="background:#0a000f;border:1px solid #ff224420;">
-        <button onclick="switchTab('presensi')" id="tabBtnPresensi" class="flex-1 md:flex-none flex items-center justify-center gap-2 px-5 py-2 rounded-lg text-xs font-extrabold uppercase tracking-wider transition-all duration-150 cursor-pointer text-white font-black" style="background:linear-gradient(135deg,#ff2244,#b026ff);box-shadow:0 0 16px #ff224440;">
+      <div class="flex p-1 rounded-xl w-full md:w-auto" style="background:var(--bg-0a000f);border:1px solid var(--bd-ff224420);">
+        <button onclick="switchTab('presensi')" id="tabBtnPresensi" class="flex-1 md:flex-none flex items-center justify-center gap-2 px-5 py-2 rounded-lg text-xs font-extrabold uppercase tracking-wider transition-all duration-150 cursor-pointer text-white font-black" style="background:linear-gradient(135deg,var(--bg-ff2244),var(--bg-b026ff));box-shadow:0 0 16px var(--sh-ff224440);">
           <span class="material-icons-sharp text-sm">fact_check</span>
           <span>Presensi</span>
         </button>
-        <button onclick="switchTab('penilaian')" id="tabBtnPenilaian" class="flex-1 md:flex-none flex items-center justify-center gap-2 px-5 py-2 rounded-lg text-xs font-extrabold uppercase tracking-wider transition-all duration-150 cursor-pointer" style="color:#00d4ff80;">
+        <button onclick="switchTab('penilaian')" id="tabBtnPenilaian" class="flex-1 md:flex-none flex items-center justify-center gap-2 px-5 py-2 rounded-lg text-xs font-extrabold uppercase tracking-wider transition-all duration-150 cursor-pointer" style="color:var(--fg-00d4ff80);">
           <span class="material-icons-sharp text-sm">stars</span>
           <span>Penilaian</span>
         </button>
@@ -298,80 +313,80 @@
     </section>
 
     <!-- ===== SIDEBAR FITUR (collapsible, seperti Atribut Jurnal) ===== -->
-    <div id="fiturPanel" class="rounded-3xl shadow-2xl overflow-hidden transition-all duration-300" style="background:#0a0010;border:1px solid #b026ff25;box-shadow:0 4px 32px #b026ff10;">
-      <div class="flex items-center justify-between px-5 py-4 cursor-pointer select-none" onclick="toggleFiturPanel()" style="border-bottom:1px solid #b026ff20;">
+    <div id="fiturPanel" class="rounded-3xl shadow-2xl overflow-hidden transition-all duration-300" style="background:var(--bg-0a0010);border:1px solid var(--bd-b026ff25);box-shadow:0 4px 32px var(--sh-b026ff10);">
+      <div class="flex items-center justify-between px-5 py-4 cursor-pointer select-none" onclick="toggleFiturPanel()" style="border-bottom:1px solid var(--bd-b026ff20);">
         <div class="flex items-center space-x-2">
-          <span class="material-icons-sharp text-sm" style="color:#ffe600;text-shadow:0 0 8px #ffe60080;">widgets</span>
-          <h2 class="text-xs font-extrabold uppercase tracking-wider" style="color:#00d4ff;">Fitur Kelas</h2>
+          <span class="material-icons-sharp text-sm" style="color:var(--fg-ffe600);text-shadow:0 0 8px var(--sh-ffe60080);">widgets</span>
+          <h2 class="text-xs font-extrabold uppercase tracking-wider" style="color:var(--fg-00d4ff);">Fitur Kelas</h2>
         </div>
-        <span id="fiturPanelIcon" class="material-icons-sharp text-base transition-transform duration-300" style="color:#b026ff60;transform:rotate(0deg)">expand_less</span>
+        <span id="fiturPanelIcon" class="material-icons-sharp text-base transition-transform duration-300" style="color:var(--fg-b026ff60);transform:rotate(0deg)">expand_less</span>
       </div>
       <div id="fiturPanelBody" class="transition-all duration-300" style="max-height:0;opacity:0;padding-top:0;padding-bottom:0;overflow:hidden">
         <div class="p-4 grid grid-cols-4 sm:grid-cols-8 gap-2">
           <!-- Timer -->
           <button onclick="toggleTimerModal()" title="Timer"
             class="flex flex-col items-center justify-center gap-1 rounded-xl py-3 transition-all cursor-pointer"
-            style="background:#0d0010;border:1px solid #ff224430;"
-            onmouseover="this.style.borderColor='#ff2244';this.style.boxShadow='0 0 12px #ff224435'" onmouseout="this.style.borderColor='#ff224430';this.style.boxShadow='none'">
-            <span class="material-icons-sharp text-xl" style="color:#ff2244;text-shadow:0 0 8px #ff224470;">timer</span>
-            <span class="text-[9px] font-black" style="color:#888;">Timer</span>
+            style="background:var(--bg-0d0010);border:1px solid var(--bd-ff224430);"
+            onmouseover="this.style.borderColor='var(--bd-ff2244)';this.style.boxShadow='0 0 12px var(--sh-ff224435)'" onmouseout="this.style.borderColor='var(--bd-ff224430)';this.style.boxShadow='none'">
+            <span class="material-icons-sharp text-xl" style="color:var(--fg-ff2244);text-shadow:0 0 8px var(--sh-ff224470);">timer</span>
+            <span class="text-[9px] font-black" style="color:var(--fg-888);">Timer</span>
           </button>
           <!-- Kelompok -->
           <button onclick="acakKelompok()" title="Kelompok"
             class="flex flex-col items-center justify-center gap-1 rounded-xl py-3 transition-all cursor-pointer"
-            style="background:#0d0010;border:1px solid #00d4ff30;"
-            onmouseover="this.style.borderColor='#00d4ff';this.style.boxShadow='0 0 12px #00d4ff30'" onmouseout="this.style.borderColor='#00d4ff30';this.style.boxShadow='none'">
-            <span class="material-icons-sharp text-xl" style="color:#00d4ff;text-shadow:0 0 8px #00d4ff70;">shuffle</span>
-            <span class="text-[9px] font-black" style="color:#888;">Kelompok</span>
+            style="background:var(--bg-0d0010);border:1px solid var(--bd-00d4ff30);"
+            onmouseover="this.style.borderColor='var(--bd-00d4ff)';this.style.boxShadow='0 0 12px var(--sh-00d4ff30)'" onmouseout="this.style.borderColor='var(--bd-00d4ff30)';this.style.boxShadow='none'">
+            <span class="material-icons-sharp text-xl" style="color:var(--fg-00d4ff);text-shadow:0 0 8px var(--sh-00d4ff70);">shuffle</span>
+            <span class="text-[9px] font-black" style="color:var(--fg-888);">Kelompok</span>
           </button>
           <!-- Wheel -->
           <button onclick="toggleWheelModal()" title="Wheel Siswa"
             class="flex flex-col items-center justify-center gap-1 rounded-xl py-3 transition-all cursor-pointer"
-            style="background:#0d0010;border:1px solid #b026ff30;"
-            onmouseover="this.style.borderColor='#b026ff';this.style.boxShadow='0 0 12px #b026ff30'" onmouseout="this.style.borderColor='#b026ff30';this.style.boxShadow='none'">
-            <span class="material-icons-sharp text-xl" style="color:#b026ff;text-shadow:0 0 8px #b026ff70;">casino</span>
-            <span class="text-[9px] font-black" style="color:#888;">Wheel</span>
+            style="background:var(--bg-0d0010);border:1px solid var(--bd-b026ff30);"
+            onmouseover="this.style.borderColor='var(--bd-b026ff)';this.style.boxShadow='0 0 12px var(--sh-b026ff30)'" onmouseout="this.style.borderColor='var(--bd-b026ff30)';this.style.boxShadow='none'">
+            <span class="material-icons-sharp text-xl" style="color:var(--fg-b026ff);text-shadow:0 0 8px var(--sh-b026ff70);">casino</span>
+            <span class="text-[9px] font-black" style="color:var(--fg-888);">Wheel</span>
           </button>
           <!-- Translate -->
           <button onclick="toggleTranslateModal()" title="Translate"
             class="flex flex-col items-center justify-center gap-1 rounded-xl py-3 transition-all cursor-pointer"
-            style="background:#0d0010;border:1px solid #00d4ff30;"
-            onmouseover="this.style.borderColor='#00d4ff';this.style.boxShadow='0 0 12px #00d4ff30'" onmouseout="this.style.borderColor='#00d4ff30';this.style.boxShadow='none'">
-            <span class="material-icons-sharp text-xl" style="color:#00d4ff;text-shadow:0 0 8px #00d4ff70;">translate</span>
-            <span class="text-[9px] font-black" style="color:#888;">Translate</span>
+            style="background:var(--bg-0d0010);border:1px solid var(--bd-00d4ff30);"
+            onmouseover="this.style.borderColor='var(--bd-00d4ff)';this.style.boxShadow='0 0 12px var(--sh-00d4ff30)'" onmouseout="this.style.borderColor='var(--bd-00d4ff30)';this.style.boxShadow='none'">
+            <span class="material-icons-sharp text-xl" style="color:var(--fg-00d4ff);text-shadow:0 0 8px var(--sh-00d4ff70);">translate</span>
+            <span class="text-[9px] font-black" style="color:var(--fg-888);">Translate</span>
           </button>
           <!-- Jurnal -->
           <button onclick="toggleJurnalModal()" title="Jurnal Pembelajaran"
             class="flex flex-col items-center justify-center gap-1 rounded-xl py-3 transition-all cursor-pointer"
-            style="background:#0d0010;border:1px solid #00ffb330;"
-            onmouseover="this.style.borderColor='#00ffb3';this.style.boxShadow='0 0 12px #00ffb330'" onmouseout="this.style.borderColor='#00ffb330';this.style.boxShadow='none'">
-            <span class="material-icons-sharp text-xl" style="color:#00ffb3;text-shadow:0 0 8px #00ffb370;">menu_book</span>
-            <span class="text-[9px] font-black" style="color:#888;">Jurnal</span>
+            style="background:var(--bg-0d0010);border:1px solid var(--bd-00ffb330);"
+            onmouseover="this.style.borderColor='var(--bd-00ffb3)';this.style.boxShadow='0 0 12px var(--sh-00ffb330)'" onmouseout="this.style.borderColor='var(--bd-00ffb330)';this.style.boxShadow='none'">
+            <span class="material-icons-sharp text-xl" style="color:var(--fg-00ffb3);text-shadow:0 0 8px var(--sh-00ffb370);">menu_book</span>
+            <span class="text-[9px] font-black" style="color:var(--fg-888);">Jurnal</span>
           </button>
           <!-- Kalkulator -->
           <button onclick="_modalToggle('kalkulatorModal')" title="Kalkulator"
             class="flex flex-col items-center justify-center gap-1 rounded-xl py-3 transition-all cursor-pointer"
-            style="background:#0d0010;border:1px solid #ffe60030;"
-            onmouseover="this.style.borderColor='#ffe600';this.style.boxShadow='0 0 12px #ffe60030'" onmouseout="this.style.borderColor='#ffe60030';this.style.boxShadow='none'">
-            <span class="material-icons-sharp text-xl" style="color:#ffe600;text-shadow:0 0 8px #ffe60070;">calculate</span>
-            <span class="text-[9px] font-black" style="color:#888;">Kalkulator</span>
+            style="background:var(--bg-0d0010);border:1px solid var(--bd-ffe60030);"
+            onmouseover="this.style.borderColor='var(--bd-ffe600)';this.style.boxShadow='0 0 12px var(--sh-ffe60030)'" onmouseout="this.style.borderColor='var(--bd-ffe60030)';this.style.boxShadow='none'">
+            <span class="material-icons-sharp text-xl" style="color:var(--fg-ffe600);text-shadow:0 0 8px var(--sh-ffe60070);">calculate</span>
+            <span class="text-[9px] font-black" style="color:var(--fg-888);">Kalkulator</span>
           </button>
           <!-- Inbox -->
           <button onclick="toggleInboxModal()" title="Inbox Tugas Siswa"
             class="relative flex flex-col items-center justify-center gap-1 rounded-xl py-3 transition-all cursor-pointer"
-            style="background:#0d0010;border:1px solid #ff660030;"
-            onmouseover="this.style.borderColor='#ff6600';this.style.boxShadow='0 0 12px #ff660030'" onmouseout="this.style.borderColor='#ff660030';this.style.boxShadow='none'">
-            <span class="material-icons-sharp text-xl" style="color:#ff6600;text-shadow:0 0 8px #ff660070;">inbox</span>
-            <span class="text-[9px] font-black" style="color:#888;">Inbox</span>
-            <span id="inboxBadge" class="hidden absolute -top-1.5 -right-1.5 text-white text-[9px] font-black rounded-full min-w-[16px] h-4 flex items-center justify-center px-1" style="background:#ff2244;box-shadow:0 0 8px #ff224460;">0</span>
+            style="background:var(--bg-0d0010);border:1px solid var(--bd-ff660030);"
+            onmouseover="this.style.borderColor='var(--bd-ff6600)';this.style.boxShadow='0 0 12px var(--sh-ff660030)'" onmouseout="this.style.borderColor='var(--bd-ff660030)';this.style.boxShadow='none'">
+            <span class="material-icons-sharp text-xl" style="color:var(--fg-ff6600);text-shadow:0 0 8px var(--sh-ff660070);">inbox</span>
+            <span class="text-[9px] font-black" style="color:var(--fg-888);">Inbox</span>
+            <span id="inboxBadge" class="hidden absolute -top-1.5 -right-1.5 text-white text-[9px] font-black rounded-full min-w-[16px] h-4 flex items-center justify-center px-1" style="background:var(--bg-ff2244);box-shadow:0 0 8px var(--sh-ff224460);">0</span>
           </button>
           <!-- Nilai Siswa -->
           <button onclick="toggleNilaiModal()" id="btnNilai"
             class="relative flex flex-col items-center justify-center gap-1 rounded-xl py-3 transition-all cursor-pointer" title="Rekap Nilai Sumatif"
-            style="background:#0d0010;border:1px solid #7755ff30;"
-            onmouseover="this.style.borderColor='#7755ff';this.style.boxShadow='0 0 12px #7755ff30'" onmouseout="this.style.borderColor='#7755ff30';this.style.boxShadow='none'">
-            <span class="material-icons-sharp text-xl" style="color:#7755ff;text-shadow:0 0 8px #7755ff70;">bar_chart</span>
-            <span class="text-[9px] font-black" style="color:#888;">Nilai</span>
+            style="background:var(--bg-0d0010);border:1px solid var(--bd-7755ff30);"
+            onmouseover="this.style.borderColor='var(--bd-7755ff)';this.style.boxShadow='0 0 12px var(--sh-7755ff30)'" onmouseout="this.style.borderColor='var(--bd-7755ff30)';this.style.boxShadow='none'">
+            <span class="material-icons-sharp text-xl" style="color:var(--fg-7755ff);text-shadow:0 0 8px var(--sh-7755ff70);">bar_chart</span>
+            <span class="text-[9px] font-black" style="color:var(--fg-888);">Nilai</span>
           </button>
         </div>
       </div>
@@ -379,49 +394,49 @@
 
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start flex-grow">
       
-      <div class="order-2 lg:order-1 lg:col-span-8 rounded-3xl shadow-2xl overflow-hidden flex flex-col h-auto min-h-[300px]" style="background:#08000f;border:1px solid #ff224420;box-shadow:0 4px 40px #ff224408;">
+      <div class="order-2 lg:order-1 lg:col-span-8 rounded-3xl shadow-2xl overflow-hidden flex flex-col h-auto min-h-[300px]" style="background:var(--bg-08000f);border:1px solid var(--bd-ff224420);box-shadow:0 4px 40px var(--sh-ff224408);">
         
-        <div id="loadingSiswa" class="hidden p-16 text-center flex-grow flex flex-col items-center justify-center" style="color:#b026ff60;">
-          <div class="animate-spin w-8 h-8 rounded-full mb-3" style="border:3px solid #b026ff;border-top-color:transparent;"></div>
+        <div id="loadingSiswa" class="hidden p-16 text-center flex-grow flex flex-col items-center justify-center" style="color:var(--fg-b026ff60);">
+          <div class="animate-spin w-8 h-8 rounded-full mb-3" style="border:3px solid var(--bd-b026ff);border-top-color:transparent;"></div>
           <p class="text-xs font-semibold tracking-wide">Sinkronisasi data Presenly...</p>
         </div>
 
-        <div id="placeholderSiswa" class="p-16 text-center flex-grow flex flex-col items-center justify-center" style="color:#ff224440;">
-          <div class="p-4 rounded-2xl mb-3" style="background:#0d0010;border:1px solid #ff224420;">
-            <span class="material-icons-sharp text-3xl block" style="color:#ff224440;">dns</span>
+        <div id="placeholderSiswa" class="p-16 text-center flex-grow flex flex-col items-center justify-center" style="color:var(--fg-ff224440);">
+          <div class="p-4 rounded-2xl mb-3" style="background:var(--bg-0d0010);border:1px solid var(--bd-ff224420);">
+            <span class="material-icons-sharp text-3xl block" style="color:var(--fg-ff224440);">dns</span>
           </div>
           <p class="text-xs font-bold">Ruang Kelas Belum Terpilih</p>
         </div>
 
         <div id="tabelContainer" class="hidden flex-col justify-between w-full">
           <div class="w-full">
-            <div class="p-4" style="border-bottom:1px solid #ff224420;background:#0d000f90;">
+            <div class="p-4" style="border-bottom:1px solid var(--bd-ff224420);background:var(--bg-0d000f90);">
               <div class="relative">
-                <span class="material-icons-sharp absolute left-3 top-2.5 text-lg pointer-events-none" style="color:#b026ff60;">search</span>
+                <span class="material-icons-sharp absolute left-3 top-2.5 text-lg pointer-events-none" style="color:var(--fg-b026ff60);">search</span>
                 <input type="text" id="siswaSearch" oninput="filterSiswaTabel()" placeholder="Cari nama / NIS siswa..."
                   class="w-full rounded-xl pl-10 pr-9 py-2.5 text-xs font-bold focus:outline-none transition-all"
-                  style="background:#0d0018;border:1px solid #b026ff40;color:#e2e8f0;"
-                  onfocus="this.style.borderColor='#ff2244'" onblur="this.style.borderColor='#b026ff40'">
+                  style="background:var(--bg-0d0018);border:1px solid var(--bd-b026ff40);color:var(--fg-e2e8f0);"
+                  onfocus="this.style.borderColor='var(--bd-ff2244)'" onblur="this.style.borderColor='var(--bd-b026ff40)'">
                 <span id="siswaSearchClear" onclick="clearSiswaSearch()" title="Hapus pencarian"
-                  class="hidden material-icons-sharp absolute right-3 top-2.5 text-lg cursor-pointer" style="color:#ff224480;">close</span>
+                  class="hidden material-icons-sharp absolute right-3 top-2.5 text-lg cursor-pointer" style="color:var(--fg-ff224480);">close</span>
               </div>
             </div>
 
-            <div class="hidden sm:grid grid-cols-12 p-4 text-[10px] font-bold uppercase tracking-widest" style="border-bottom:1px solid #ff224420;background:#0d000f90;">
-              <div class="col-span-5 text-sm" style="color:#00d4ff80;">Informasi Siswa</div>
-              <div id="thAksi" class="col-span-7 text-center text-sm" style="color:#00d4ff80;">Status Presensi</div>
+            <div class="hidden sm:grid grid-cols-12 p-4 text-[10px] font-bold uppercase tracking-widest" style="border-bottom:1px solid var(--bd-ff224420);background:var(--bg-0d000f90);">
+              <div class="col-span-5 text-sm" style="color:var(--fg-00d4ff80);">Informasi Siswa</div>
+              <div id="thAksi" class="col-span-7 text-center text-sm" style="color:var(--fg-00d4ff80);">Status Presensi</div>
             </div>
             
             <div id="listSiswaMaster" class="p-2 sm:p-0 space-y-3 sm:space-y-0" style="divide-color:#ff224415;">
               </div>
-            <div id="siswaSearchEmpty" class="hidden p-10 text-center text-xs font-bold" style="color:#b026ff40;">
-              <span class="material-icons-sharp text-3xl block mb-2" style="color:#b026ff30;">person_search</span>
+            <div id="siswaSearchEmpty" class="hidden p-10 text-center text-xs font-bold" style="color:var(--fg-b026ff40);">
+              <span class="material-icons-sharp text-3xl block mb-2" style="color:var(--fg-b026ff30);">person_search</span>
               Siswa tidak ditemukan.
             </div>
           </div>
           
-          <div class="p-4 flex flex-col items-stretch sm:items-end gap-2" style="background:#0d000f60;border-top:1px solid #ff224420;">
-            <button onclick="simpanKeDatabase()" id="btnSimpan" class="w-full sm:w-auto text-white font-black text-xs px-6 py-3.5 rounded-xl active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer" style="background:linear-gradient(135deg,#ff2244,#b026ff);box-shadow:0 0 20px #ff224445,0 0 40px #b026ff20;">
+          <div class="p-4 flex flex-col items-stretch sm:items-end gap-2" style="background:var(--bg-0d000f60);border-top:1px solid var(--bd-ff224420);">
+            <button onclick="simpanKeDatabase()" id="btnSimpan" class="w-full sm:w-auto text-white font-black text-xs px-6 py-3.5 rounded-xl active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer" style="background:linear-gradient(135deg,var(--bg-ff2244),var(--bg-b026ff));box-shadow:0 0 20px var(--sh-ff224445),0 0 40px var(--sh-b026ff20);">
               <span class="material-icons-sharp text-base font-bold">cloud_done</span> 
               <span id="btnTextSimpan">Simpan Rekap Presensi</span>
             </button>
@@ -429,72 +444,72 @@
         </div>
       </div>
 
-      <div class="order-1 lg:order-2 lg:col-span-4 rounded-3xl shadow-2xl overflow-hidden transition-all duration-300" id="jurnalPanel" style="background:#08000f;border:1px solid #b026ff25;box-shadow:0 4px 32px #b026ff08;">
-        <div class="flex items-center justify-between p-5 cursor-pointer select-none" onclick="toggleJurnalPanel()" style="border-bottom:1px solid #b026ff20;">
+      <div class="order-1 lg:order-2 lg:col-span-4 rounded-3xl shadow-2xl overflow-hidden transition-all duration-300" id="jurnalPanel" style="background:var(--bg-08000f);border:1px solid var(--bd-b026ff25);box-shadow:0 4px 32px var(--sh-b026ff08);">
+        <div class="flex items-center justify-between p-5 cursor-pointer select-none" onclick="toggleJurnalPanel()" style="border-bottom:1px solid var(--bd-b026ff20);">
           <div class="flex items-center space-x-2">
-            <span class="material-icons-sharp text-sm" style="color:#ff2244;text-shadow:0 0 8px #ff224460;">edit_note</span>
-            <h2 class="text-xs font-extrabold uppercase tracking-wider" style="color:#00d4ff;">Atribut Jurnal</h2>
+            <span class="material-icons-sharp text-sm" style="color:var(--fg-ff2244);text-shadow:0 0 8px var(--sh-ff224460);">edit_note</span>
+            <h2 class="text-xs font-extrabold uppercase tracking-wider" style="color:var(--fg-00d4ff);">Atribut Jurnal</h2>
           </div>
-          <span id="jurnalPanelIcon" class="material-icons-sharp text-base transition-transform duration-300" style="color:#b026ff60;transform:rotate(180deg)">expand_less</span>
+          <span id="jurnalPanelIcon" class="material-icons-sharp text-base transition-transform duration-300" style="color:var(--fg-b026ff60);transform:rotate(180deg)">expand_less</span>
         </div>
         <div id="jurnalPanelBody" class="p-5 space-y-4 transition-all duration-300" style="max-height:0;opacity:0;padding-top:0;padding-bottom:0;overflow:hidden">
           <div class="space-y-1.5">
-            <label class="block text-xs font-bold" style="color:#ff224490;">Materi Pokok</label>
+            <label class="block text-xs font-bold" style="color:var(--fg-ff224490);">Materi Pokok</label>
             <div class="relative">
-              <span class="material-icons-sharp absolute left-3 top-2.5 text-base" style="color:#b026ff60;">menu_book</span>
-              <input type="text" id="materi" placeholder="Materi diajarkan..." class="w-full rounded-xl pl-9 pr-4 py-2.5 text-xs font-medium focus:outline-none transition-all" style="background:#0d0018;border:1px solid #b026ff25;color:#e2e8f0;" onfocus="this.style.borderColor='#b026ff'" onblur="this.style.borderColor='#b026ff25'">
+              <span class="material-icons-sharp absolute left-3 top-2.5 text-base" style="color:var(--fg-b026ff60);">menu_book</span>
+              <input type="text" id="materi" placeholder="Materi diajarkan..." class="w-full rounded-xl pl-9 pr-4 py-2.5 text-xs font-medium focus:outline-none transition-all" style="background:var(--bg-0d0018);border:1px solid var(--bd-b026ff25);color:var(--fg-e2e8f0);" onfocus="this.style.borderColor='var(--bd-b026ff)'" onblur="this.style.borderColor='var(--bd-b026ff25)'">
             </div>
           </div>
           <div class="space-y-1.5">
-            <label class="block text-xs font-bold" style="color:#b026ff90;">JP & Jenis Penilaian</label>
+            <label class="block text-xs font-bold" style="color:var(--fg-b026ff90);">JP & Jenis Penilaian</label>
             <div class="flex gap-2">
               <div class="relative flex-1">
-                <span class="material-icons-sharp absolute left-3 top-2.5 text-base" style="color:#b026ff60;">schedule</span>
-                <input type="number" id="jp" min="1" max="12" value="3" placeholder="JP" title="Jam Pelajaran" class="w-full rounded-xl pl-9 pr-3 py-2.5 text-xs font-medium focus:outline-none transition-all" style="background:#0d0018;border:1px solid #b026ff25;color:#e2e8f0;" onfocus="this.style.borderColor='#b026ff'" onblur="this.style.borderColor='#b026ff25'">
+                <span class="material-icons-sharp absolute left-3 top-2.5 text-base" style="color:var(--fg-b026ff60);">schedule</span>
+                <input type="number" id="jp" min="1" max="12" value="3" placeholder="JP" title="Jam Pelajaran" class="w-full rounded-xl pl-9 pr-3 py-2.5 text-xs font-medium focus:outline-none transition-all" style="background:var(--bg-0d0018);border:1px solid var(--bd-b026ff25);color:var(--fg-e2e8f0);" onfocus="this.style.borderColor='var(--bd-b026ff)'" onblur="this.style.borderColor='var(--bd-b026ff25)'">
               </div>
               <div class="relative flex-1">
-                <span class="material-icons-sharp absolute left-3 top-2.5 text-base" style="color:#ffe60050;">tag</span>
-                <select id="jnGlobal" onchange="terapkanJNGlobal(this.value)" title="Jenis Penilaian" class="w-full rounded-xl pl-9 pr-3 py-2.5 text-xs font-bold focus:outline-none transition-all appearance-none cursor-pointer" style="background:#0d0018;border:1px solid #ffe60025;color:#ffe600;">
+                <span class="material-icons-sharp absolute left-3 top-2.5 text-base" style="color:var(--fg-ffe60050);">tag</span>
+                <select id="jnGlobal" onchange="terapkanJNGlobal(this.value)" title="Jenis Penilaian" class="w-full rounded-xl pl-9 pr-3 py-2.5 text-xs font-bold focus:outline-none transition-all appearance-none cursor-pointer" style="background:var(--bg-0d0018);border:1px solid var(--bd-ffe60025);color:var(--fg-ffe600);">
                   <option value="1">Sumatif 1</option>
                   <option value="2">Sumatif 2</option>
-                  <option value="3">Sumatif 3</option>
+                  <option value="3" selected>Sumatif 3</option>
                 </select>
               </div>
             </div>
-            <p class="text-[9px] font-medium italic" style="color:#555;">JN mengisi semua siswa sekaligus</p>
+            <p class="text-[9px] font-medium italic" style="color:var(--fg-555);">JN mengisi semua siswa sekaligus</p>
           </div>
           <div class="space-y-1.5">
-            <label class="block text-xs font-bold" style="color:#00ffb390;">Nilai Default (Semua Siswa)</label>
+            <label class="block text-xs font-bold" style="color:var(--fg-00ffb390);">Nilai Default (Semua Siswa)</label>
             <div class="flex gap-2">
               <div class="relative flex-1">
-                <span class="material-icons-sharp absolute left-3 top-2.5 text-base" style="color:#00ffb360;">grade</span>
+                <span class="material-icons-sharp absolute left-3 top-2.5 text-base" style="color:var(--fg-00ffb360);">grade</span>
                 <input type="number" id="nilaiDefaultGlobal" min="0" max="100" placeholder="0–100" title="Nilai default untuk semua siswa"
                   class="w-full rounded-xl pl-9 pr-3 py-2.5 text-xs font-bold focus:outline-none transition-all"
-                  style="background:#0d0018;border:1px solid #00ffb325;color:#00ffb3;"
-                  onfocus="this.style.borderColor='#00ffb3'" onblur="this.style.borderColor='#00ffb325'">
+                  style="background:var(--bg-0d0018);border:1px solid var(--bd-00ffb325);color:var(--fg-00ffb3);"
+                  onfocus="this.style.borderColor='var(--bd-00ffb3)'" onblur="this.style.borderColor='var(--bd-00ffb325)'">
               </div>
               <button onclick="terapkanNilaiGlobal()" title="Terapkan ke semua siswa"
                 class="flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-black cursor-pointer transition-all"
-                style="background:linear-gradient(135deg,#00ffb3,#00d4ff);color:#050012;box-shadow:0 0 14px #00ffb340;"
+                style="background:linear-gradient(135deg,var(--bg-00ffb3),var(--bg-00d4ff));color:var(--fg-050012);box-shadow:0 0 14px var(--sh-00ffb340);"
                 onmouseover="this.style.filter='brightness(1.15)'" onmouseout="this.style.filter='none'">
                 <span class="material-icons-sharp text-sm">done_all</span>
                 <span>Terapkan</span>
               </button>
             </div>
-            <p class="text-[9px] font-medium italic" style="color:#555;">Isi nilai lalu klik Terapkan untuk mengisi semua siswa sekaligus</p>
+            <p class="text-[9px] font-medium italic" style="color:var(--fg-555);">Isi nilai lalu klik Terapkan untuk mengisi semua siswa sekaligus</p>
           </div>
           <div class="space-y-1.5">
-            <label class="block text-xs font-bold" style="color:#00d4ff90;">Catatan Kejadian</label>
-            <textarea id="catatan" rows="3" placeholder="Siswa aktif, hambatan kelas, dll..." class="w-full rounded-xl px-3 py-2.5 text-xs font-medium focus:outline-none transition-all resize-none" style="background:#0d0018;border:1px solid #b026ff25;color:#e2e8f0;" onfocus="this.style.borderColor='#00d4ff'" onblur="this.style.borderColor='#b026ff25'"></textarea>
+            <label class="block text-xs font-bold" style="color:var(--fg-00d4ff90);">Catatan Kejadian</label>
+            <textarea id="catatan" rows="3" placeholder="Siswa aktif, hambatan kelas, dll..." class="w-full rounded-xl px-3 py-2.5 text-xs font-medium focus:outline-none transition-all resize-none" style="background:var(--bg-0d0018);border:1px solid var(--bd-b026ff25);color:var(--fg-e2e8f0);" onfocus="this.style.borderColor='var(--bd-00d4ff)'" onblur="this.style.borderColor='var(--bd-b026ff25)'"></textarea>
           </div>
           <div class="space-y-1.5">
             <div class="flex items-center justify-between">
-              <label class="block text-xs font-bold" style="color:#ffe60090;">Keterangan</label>
-              <span class="text-[10px] font-medium italic" style="color:#555;">Kosong = otomatis siswa tidak hadir</span>
+              <label class="block text-xs font-bold" style="color:var(--fg-ffe60090);">Keterangan</label>
+              <span class="text-[10px] font-medium italic" style="color:var(--fg-555);">Kosong = otomatis siswa tidak hadir</span>
             </div>
             <div class="relative">
-              <span class="material-icons-sharp absolute left-3 top-2.5 text-base" style="color:#ffe60050;">info</span>
-              <input type="text" id="keterangan" placeholder="Kosongkan untuk otomatis..." class="w-full rounded-xl pl-9 pr-4 py-2.5 text-xs font-medium focus:outline-none transition-all" style="background:#0d0018;border:1px solid #ffe60025;color:#e2e8f0;" onfocus="this.style.borderColor='#ffe600'" onblur="this.style.borderColor='#ffe60025'">
+              <span class="material-icons-sharp absolute left-3 top-2.5 text-base" style="color:var(--fg-ffe60050);">info</span>
+              <input type="text" id="keterangan" placeholder="Kosongkan untuk otomatis..." class="w-full rounded-xl pl-9 pr-4 py-2.5 text-xs font-medium focus:outline-none transition-all" style="background:var(--bg-0d0018);border:1px solid var(--bd-ffe60025);color:var(--fg-e2e8f0);" onfocus="this.style.borderColor='var(--bd-ffe600)'" onblur="this.style.borderColor='var(--bd-ffe60025)'">
             </div>
           </div>
         </div>
@@ -503,7 +518,7 @@
     </section>
   </main>
 
-  <footer class="text-center py-4 text-[11px] font-bold max-w-7xl mx-auto w-full px-6" style="color:#ff224430;border-top:1px solid #ff224415;">
+  <footer class="text-center py-4 text-[11px] font-bold max-w-7xl mx-auto w-full px-6" style="color:var(--fg-ff224430);border-top:1px solid var(--bd-ff224415);">
     &copy; 2026 Presenly &bull; Premium Gold Solid Framework
   </footer>
 
@@ -511,7 +526,7 @@
 
   <div id="timerModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center hidden">
     <div class="cyber-modal modal-box max-w-sm w-full p-5 m-4 relative">
-      <button onclick="toggleTimerModal()" class="absolute top-4 right-4 p-1 rounded-xl cursor-pointer" style="color:#ff224450;" onmouseover="this.style.color='#ff2244'" onmouseout="this.style.color='#ff224450'">
+      <button onclick="toggleTimerModal()" class="absolute top-4 right-4 p-1 rounded-xl cursor-pointer" style="color:var(--fg-ff224450);" onmouseover="this.style.color='var(--fg-ff2244)'" onmouseout="this.style.color='var(--fg-ff224450)'">
         <span class="material-icons-sharp block text-base">close</span>
       </button>
 
@@ -528,34 +543,34 @@
       <!-- ══ TAB TIMER ══ -->
       <div id="tPanelTimer" class="space-y-4 text-center">
         <div class="text-red-300 font-extrabold text-[10px] tracking-widest uppercase">Timer Aktivitas</div>
-        <div id="timerDisplay" class="text-5xl font-extrabold tracking-tight font-mono py-5 rounded-2xl text-center" style="color:#00d4ff;text-shadow:0 0 20px #00d4ff60;background:#08000f;border:1px solid #00d4ff20;">05:00</div>
+        <div id="timerDisplay" class="text-5xl font-extrabold tracking-tight font-mono py-5 rounded-2xl text-center" style="color:var(--fg-00d4ff);text-shadow:0 0 20px var(--sh-00d4ff60);background:var(--bg-08000f);border:1px solid var(--bd-00d4ff20);">05:00</div>
         <div class="grid grid-cols-2 gap-2 text-xs">
-          <div class="flex flex-col gap-1.5 p-2 rounded-xl" style="background:#0d000f;border:1px solid #ff224420;">
+          <div class="flex flex-col gap-1.5 p-2 rounded-xl" style="background:var(--bg-0d000f);border:1px solid var(--bd-ff224420);">
             <span class="text-[10px] font-bold text-slate-500 uppercase">Kurangi Waktu</span>
             <div class="flex gap-1 justify-center">
-              <button onclick="modifyTimer(-60)" class="font-bold px-2 py-1 rounded-lg flex-1 cursor-pointer" style="background:#1a0008;border:1px solid #ff224440;color:#ff8099;">-1m</button>
-              <button onclick="modifyTimer(-300)" class="font-bold px-2 py-1 rounded-lg flex-1 cursor-pointer" style="background:#1a0008;border:1px solid #ff224440;color:#ff8099;">-5m</button>
+              <button onclick="modifyTimer(-60)" class="font-bold px-2 py-1 rounded-lg flex-1 cursor-pointer" style="background:var(--bg-1a0008);border:1px solid var(--bd-ff224440);color:var(--fg-ff8099);">-1m</button>
+              <button onclick="modifyTimer(-300)" class="font-bold px-2 py-1 rounded-lg flex-1 cursor-pointer" style="background:var(--bg-1a0008);border:1px solid var(--bd-ff224440);color:var(--fg-ff8099);">-5m</button>
             </div>
           </div>
-          <div class="flex flex-col gap-1.5 p-2 rounded-xl" style="background:#0d000f;border:1px solid #ff224420;">
+          <div class="flex flex-col gap-1.5 p-2 rounded-xl" style="background:var(--bg-0d000f);border:1px solid var(--bd-ff224420);">
             <span class="text-[10px] font-bold text-slate-500 uppercase">Tambah Waktu</span>
             <div class="flex gap-1 justify-center">
-              <button onclick="modifyTimer(60)" class="font-bold px-2 py-1 rounded-lg flex-1 cursor-pointer" style="background:#001a0a;border:1px solid #00ffb340;color:#00ffb3;">+1m</button>
-              <button onclick="modifyTimer(300)" class="font-bold px-2 py-1 rounded-lg flex-1 cursor-pointer" style="background:#001a0a;border:1px solid #00ffb340;color:#00ffb3;">+5m</button>
+              <button onclick="modifyTimer(60)" class="font-bold px-2 py-1 rounded-lg flex-1 cursor-pointer" style="background:var(--bg-001a0a);border:1px solid var(--bd-00ffb340);color:var(--fg-00ffb3);">+1m</button>
+              <button onclick="modifyTimer(300)" class="font-bold px-2 py-1 rounded-lg flex-1 cursor-pointer" style="background:var(--bg-001a0a);border:1px solid var(--bd-00ffb340);color:var(--fg-00ffb3);">+5m</button>
             </div>
           </div>
         </div>
         <div class="flex justify-center gap-2.5 pt-1">
           <button onclick="startTimer()" class="cyber-btn-primary p-3.5 rounded-xl cursor-pointer"><span class="material-icons-sharp text-base font-bold">play_arrow</span></button>
-          <button onclick="pauseTimer()" class="cyber-btn-ghost p-3.5 rounded-xl cursor-pointer" style="color:#00d4ff;border-color:#00d4ff30;"><span class="material-icons-sharp text-base">pause</span></button>
-          <button onclick="resetTimer()" class="p-3.5 rounded-xl cursor-pointer" style="background:#1a0018;border:1px solid #b026ff30;color:#b026ff;"><span class="material-icons-sharp text-base">refresh</span></button>
+          <button onclick="pauseTimer()" class="cyber-btn-ghost p-3.5 rounded-xl cursor-pointer" style="color:var(--fg-00d4ff);border-color:var(--bd-00d4ff30);"><span class="material-icons-sharp text-base">pause</span></button>
+          <button onclick="resetTimer()" class="p-3.5 rounded-xl cursor-pointer" style="background:var(--bg-1a0018);border:1px solid var(--bd-b026ff30);color:var(--fg-b026ff);"><span class="material-icons-sharp text-base">refresh</span></button>
         </div>
       </div>
 
       <!-- ══ TAB STOPWATCH ══ -->
       <div id="tPanelSW" class="hidden space-y-4 text-center">
         <div class="text-blue-300 font-extrabold text-[10px] tracking-widest uppercase">Stopwatch</div>
-        <div id="swDisplay" class="text-5xl font-extrabold tracking-tight font-mono py-5 rounded-2xl text-center" style="color:#00ffb3;text-shadow:0 0 20px #00ffb360;background:#08000f;border:1px solid #00ffb320;">00:00<span class="text-2xl text-emerald-500/60">.00</span></div>
+        <div id="swDisplay" class="text-5xl font-extrabold tracking-tight font-mono py-5 rounded-2xl text-center" style="color:var(--fg-00ffb3);text-shadow:0 0 20px var(--sh-00ffb360);background:var(--bg-08000f);border:1px solid var(--bd-00ffb320);">00:00<span class="text-2xl text-emerald-500/60">.00</span></div>
 
         <!-- Lap list -->
         <div id="swLapList" class="hidden max-h-36 overflow-y-auto bg-black/40 rounded-xl border border-emerald-500/10 text-left px-3 py-2 space-y-1"></div>
@@ -581,7 +596,7 @@
 
   <div id="kelompokModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center hidden">
     <div class="cyber-modal modal-box max-w-2xl w-full p-5 m-4 max-h-[85vh] flex flex-col relative">
-      <button onclick="toggleKelompokModal()" class="absolute top-4 right-4 p-1 rounded-xl cursor-pointer" style="color:#ff224450;" onmouseover="this.style.color='#ff2244'" onmouseout="this.style.color='#ff224450'">
+      <button onclick="toggleKelompokModal()" class="absolute top-4 right-4 p-1 rounded-xl cursor-pointer" style="color:var(--fg-ff224450);" onmouseover="this.style.color='var(--fg-ff2244)'" onmouseout="this.style.color='var(--fg-ff224450)'">
         <span class="material-icons-sharp block text-base">close</span>
       </button>
       <div class="flex items-center space-x-2 mb-4">
@@ -612,7 +627,7 @@
   <!-- ===== WHEEL MODAL ===== -->
   <div id="wheelModal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center hidden">
     <div class="cyber-modal modal-box max-w-md w-full p-5 m-4 relative flex flex-col items-center gap-4">
-      <button onclick="toggleWheelModal()" class="absolute top-4 right-4 p-1 rounded-xl cursor-pointer" style="color:#ff224450;" onmouseover="this.style.color='#ff2244'" onmouseout="this.style.color='#ff224450'">
+      <button onclick="toggleWheelModal()" class="absolute top-4 right-4 p-1 rounded-xl cursor-pointer" style="color:var(--fg-ff224450);" onmouseover="this.style.color='var(--fg-ff2244)'" onmouseout="this.style.color='var(--fg-ff224450)'">
         <span class="material-icons-sharp block text-base">close</span>
       </button>
       <div class="flex items-center gap-2">
@@ -640,7 +655,7 @@
   <!-- ===== TRANSLATE MODAL ===== -->
   <div id="translateModal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center hidden">
     <div class="cyber-modal modal-box max-w-lg w-full p-5 m-4 relative flex flex-col gap-4">
-      <button onclick="toggleTranslateModal()" class="absolute top-4 right-4 p-1 rounded-xl cursor-pointer" style="color:#ff224450;" onmouseover="this.style.color='#ff2244'" onmouseout="this.style.color='#ff224450'">
+      <button onclick="toggleTranslateModal()" class="absolute top-4 right-4 p-1 rounded-xl cursor-pointer" style="color:var(--fg-ff224450);" onmouseover="this.style.color='var(--fg-ff2244)'" onmouseout="this.style.color='var(--fg-ff224450)'">
         <span class="material-icons-sharp block text-base">close</span>
       </button>
       <div class="flex items-center gap-2">
@@ -648,7 +663,7 @@
         <h3 class="text-sm font-extrabold text-slate-100 uppercase tracking-wider">Translate Teks</h3>
       </div>
       <div class="flex items-center gap-2 bg-black/40 rounded-xl p-2 border border-blue-500/10">
-        <select id="translateFrom" class="cyber-input flex-1 px-3 py-2 text-xs font-bold appearance-none cursor-pointer" style="border-color:#00d4ff25;color:#e2e8f0;">
+        <select id="translateFrom" class="cyber-input flex-1 px-3 py-2 text-xs font-bold appearance-none cursor-pointer" style="border-color:var(--bd-00d4ff25);color:var(--fg-e2e8f0);">
           <option value="id">🇮🇩 Indonesia</option>
           <option value="en">🇬🇧 English</option>
           <option value="ar">🇸🇦 Arab</option>
@@ -662,7 +677,7 @@
         <button onclick="swapLang()" class="text-purple-400 hover:text-red-300 p-2 cursor-pointer transition-all">
           <span class="material-icons-sharp text-base">swap_horiz</span>
         </button>
-        <select id="translateTo" class="cyber-input flex-1 px-3 py-2 text-xs font-bold appearance-none cursor-pointer" style="border-color:#00d4ff25;color:#e2e8f0;">
+        <select id="translateTo" class="cyber-input flex-1 px-3 py-2 text-xs font-bold appearance-none cursor-pointer" style="border-color:var(--bd-00d4ff25);color:var(--fg-e2e8f0);">
           <option value="en">🇬🇧 English</option>
           <option value="id">🇮🇩 Indonesia</option>
           <option value="ar">🇸🇦 Arab</option>
@@ -677,7 +692,7 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div class="flex flex-col gap-1.5">
           <label class="text-[10px] font-bold text-blue-400/70 uppercase tracking-widest">Teks Sumber</label>
-          <textarea id="translateInput" rows="5" placeholder="Ketik teks di sini..." class="cyber-input w-full px-3 py-2.5 text-xs font-medium resize-none" style="min-height:100px;border-color:#00d4ff20;"></textarea>
+          <textarea id="translateInput" rows="5" placeholder="Ketik teks di sini..." class="cyber-input w-full px-3 py-2.5 text-xs font-medium resize-none" style="min-height:100px;border-color:var(--bd-00d4ff20);"></textarea>
         </div>
         <div class="flex flex-col gap-1.5">
           <label class="text-[10px] font-bold text-purple-400/70 uppercase tracking-widest">Hasil Terjemahan</label>
@@ -688,7 +703,7 @@
         <button onclick="doTranslate()" id="btnTranslate" class="cyber-btn-primary flex-1 font-black text-xs py-3 rounded-xl flex items-center justify-center gap-2 cursor-pointer">
           <span class="material-icons-sharp text-base">translate</span> Terjemahkan
         </button>
-        <button onclick="copyTranslation()" class="cyber-btn-ghost font-bold text-xs py-3 px-4 rounded-xl cursor-pointer" title="Salin hasil" style="color:#00d4ff;border-color:#00d4ff30;">
+        <button onclick="copyTranslation()" class="cyber-btn-ghost font-bold text-xs py-3 px-4 rounded-xl cursor-pointer" title="Salin hasil" style="color:var(--fg-00d4ff);border-color:var(--bd-00d4ff30);">
           <span class="material-icons-sharp text-base">content_copy</span>
         </button>
       </div>
@@ -705,7 +720,7 @@
           <span class="material-icons-sharp text-emerald-400 text-lg">menu_book</span>
           <h3 class="text-sm font-extrabold text-slate-100 uppercase tracking-wider">Jurnal Pembelajaran</h3>
         </div>
-        <button onclick="toggleJurnalModal()" class="p-1 rounded-xl cursor-pointer" style="color:#ff224450;" onmouseover="this.style.color='#ff2244'" onmouseout="this.style.color='#ff224450'">
+        <button onclick="toggleJurnalModal()" class="p-1 rounded-xl cursor-pointer" style="color:var(--fg-ff224450);" onmouseover="this.style.color='var(--fg-ff2244)'" onmouseout="this.style.color='var(--fg-ff224450)'">
           <span class="material-icons-sharp block text-base">close</span>
         </button>
       </div>
@@ -918,7 +933,7 @@
           <h3 class="text-sm font-extrabold text-slate-100 uppercase tracking-wider">Inbox Tugas Siswa</h3>
           <span id="inboxTotalBadge" class="hidden text-[10px] font-black bg-orange-500/20 text-orange-300 border border-orange-500/30 px-2 py-0.5 rounded-full">0 tugas</span>
         </div>
-        <button onclick="toggleInboxModal()" class="p-1 rounded-xl cursor-pointer" style="color:#ff224450;" onmouseover="this.style.color='#ff2244'" onmouseout="this.style.color='#ff224450'">
+        <button onclick="toggleInboxModal()" class="p-1 rounded-xl cursor-pointer" style="color:var(--fg-ff224450);" onmouseover="this.style.color='var(--fg-ff2244)'" onmouseout="this.style.color='var(--fg-ff224450)'">
           <span class="material-icons-sharp block text-base">close</span>
         </button>
       </div>
@@ -1114,7 +1129,7 @@
           <button onclick="copySemuaNilai()" id="btnCopyNilai" title="Copy semua nilai (format tabel)" class="flex items-center gap-1.5 px-3 py-2 bg-emerald-500/10 border border-emerald-500/20 hover:border-emerald-400 text-emerald-300 text-xs font-bold rounded-xl cursor-pointer transition-all">
             <span class="material-icons-sharp text-sm">content_copy</span> Copy Semua
           </button>
-          <button onclick="toggleNilaiModal()" class="p-1 rounded-xl cursor-pointer" style="color:#ff224450;" onmouseover="this.style.color='#ff2244'" onmouseout="this.style.color='#ff224450'">
+          <button onclick="toggleNilaiModal()" class="p-1 rounded-xl cursor-pointer" style="color:var(--fg-ff224450);" onmouseover="this.style.color='var(--fg-ff2244)'" onmouseout="this.style.color='var(--fg-ff224450)'">
             <span class="material-icons-sharp block text-base">close</span>
           </button>
         </div>
@@ -1149,7 +1164,7 @@
           <span class="material-icons-sharp text-sm">people</span>
           <span id="nilaiJumlah">0</span> siswa
         </div>
-        <p class="text-[9px] font-medium italic w-full" style="color:#555;">Klik ikon copy di header kolom untuk menyalin satu kolom saja</p>
+        <p class="text-[9px] font-medium italic w-full" style="color:var(--fg-555);">Klik ikon copy di header kolom untuk menyalin satu kolom saja</p>
       </div>
 
       <!-- Loading -->
@@ -1200,23 +1215,23 @@
   <!-- ===== MODAL PILIH FORMAT COPY ===== -->
   <div id="copyFormatModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-[70] flex items-center justify-center hidden">
     <div class="cyber-modal modal-box max-w-xs w-full p-6 m-4 relative text-center flex flex-col items-center gap-4">
-      <div class="w-14 h-14 rounded-full flex items-center justify-center" style="background:linear-gradient(135deg,#00ffb3,#00d4ff);box-shadow:0 0 20px #00ffb340;">
+      <div class="w-14 h-14 rounded-full flex items-center justify-center" style="background:linear-gradient(135deg,var(--bg-00ffb3),var(--bg-00d4ff));box-shadow:0 0 20px var(--sh-00ffb340);">
         <span class="material-icons-sharp text-white text-2xl">content_copy</span>
       </div>
       <div>
-        <p class="text-[10px] font-black uppercase tracking-[0.2em] mb-1" style="color:#00ffb3;">Pilih Format Copy</p>
+        <p class="text-[10px] font-black uppercase tracking-[0.2em] mb-1" style="color:var(--fg-00ffb3);">Pilih Format Copy</p>
         <h3 class="text-sm font-extrabold text-slate-100" id="copyFormatKolomLabel">Kolom T1</h3>
       </div>
       <div class="w-full flex flex-col gap-2.5">
-        <button onclick="eksekusiCopyFormat('lengkap')" class="w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-left cursor-pointer transition-all" style="background:#0d0018;border:1px solid #00ffb330;" onmouseover="this.style.borderColor='#00ffb3'" onmouseout="this.style.borderColor='#00ffb330'">
-          <span class="material-icons-sharp text-base" style="color:#00ffb3;">badge</span>
+        <button onclick="eksekusiCopyFormat('lengkap')" class="w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-left cursor-pointer transition-all" style="background:var(--bg-0d0018);border:1px solid var(--bd-00ffb330);" onmouseover="this.style.borderColor='var(--bd-00ffb3)'" onmouseout="this.style.borderColor='var(--bd-00ffb330)'">
+          <span class="material-icons-sharp text-base" style="color:var(--fg-00ffb3);">badge</span>
           <span>
             <span class="block text-xs font-bold text-slate-100">Nama + Nilai</span>
             <span class="block text-[10px] text-slate-500">Salin nama siswa beserta nilainya</span>
           </span>
         </button>
-        <button onclick="eksekusiCopyFormat('nilai')" class="w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-left cursor-pointer transition-all" style="background:#0d0018;border:1px solid #00d4ff30;" onmouseover="this.style.borderColor='#00d4ff'" onmouseout="this.style.borderColor='#00d4ff30'">
-          <span class="material-icons-sharp text-base" style="color:#00d4ff;">numbers</span>
+        <button onclick="eksekusiCopyFormat('nilai')" class="w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-left cursor-pointer transition-all" style="background:var(--bg-0d0018);border:1px solid var(--bd-00d4ff30);" onmouseover="this.style.borderColor='var(--bd-00d4ff)'" onmouseout="this.style.borderColor='var(--bd-00d4ff30)'">
+          <span class="material-icons-sharp text-base" style="color:var(--fg-00d4ff);">numbers</span>
           <span>
             <span class="block text-xs font-bold text-slate-100">Nilai Saja</span>
             <span class="block text-[10px] text-slate-500">Hanya angka, tanpa nama siswa</span>
@@ -1523,8 +1538,8 @@
       listNamaSiswaGlobal.forEach(function(s, i) {
         lama[s.nis] = { a: localAbsenState[i], n: localNilaiState[i], j: localJNState[i] };
       });
-      let savedJN = 1;
-      try { savedJN = parseInt(localStorage.getItem('presenly_jn_global')) || 1; } catch(e) {}
+      let savedJN = 3;
+      try { savedJN = parseInt(localStorage.getItem('presenly_jn_global_v2')) || 3; } catch(e) {}
 
       let jumlahBaru = baru.filter(function(s) { return !lama[s.nis]; }).length;
       listNamaSiswaGlobal = baru;
@@ -1612,11 +1627,11 @@
     function showToast(message, type = 'success') {
       const container = document.getElementById('toastContainer');
       const toast = document.createElement('div');
-      let borderColor = '#00ffb350'; let textColor = '#00ffb3'; let icon = 'check_circle';
-      if (type === 'error')   { borderColor = '#ff224450'; textColor = '#ff8099'; icon = 'error_outline'; }
-      else if (type === 'warning') { borderColor = '#b026ff50'; textColor = '#d580ff'; icon = 'warning_amber'; }
+      let borderColor = 'var(--bd-00ffb350)'; let textColor = 'var(--fg-00ffb3)'; let icon = 'check_circle';
+      if (type === 'error')   { borderColor = 'var(--bd-ff224450)'; textColor = 'var(--fg-ff8099)'; icon = 'error_outline'; }
+      else if (type === 'warning') { borderColor = 'var(--bd-b026ff50)'; textColor = 'var(--fg-d580ff)'; icon = 'warning_amber'; }
       toast.className = `toast-enter flex items-center gap-3 p-4 rounded-2xl shadow-2xl`;
-      toast.style.cssText = `background:#0d0018;border:1px solid ${borderColor};color:${textColor};box-shadow:0 4px 24px ${borderColor};`;
+      toast.style.cssText = `background:var(--bg-0d0018);border:1px solid ${borderColor};color:${textColor};box-shadow:0 4px 24px ${borderColor};`;
       toast.innerHTML = `<span class="material-icons-sharp text-lg">${icon}</span><div class="text-xs font-bold tracking-wide flex-1">${message}</div>`;
       container.appendChild(toast);
       setTimeout(() => {
@@ -1686,13 +1701,13 @@
       let btnTextSimpan = document.getElementById('btnTextSimpan');
 
       if (currentTab === 'presensi') {
-        btnPresensi.style.cssText = "background:linear-gradient(135deg,#ff2244,#b026ff);box-shadow:0 0 16px #ff224440;color:#fff;";
-        btnPenilaian.style.cssText = "background:transparent;color:#00d4ff80;box-shadow:none;";
+        btnPresensi.style.cssText = "background:linear-gradient(135deg,var(--bg-ff2244),var(--bg-b026ff));box-shadow:0 0 16px var(--sh-ff224440);color:var(--fg-fff);";
+        btnPenilaian.style.cssText = "background:transparent;color:var(--fg-00d4ff80);box-shadow:none;";
         if(thAksi) thAksi.innerText = "Status Presensi";
         btnTextSimpan.innerText = "Simpan Rekap Presensi";
       } else {
-        btnPenilaian.style.cssText = "background:linear-gradient(135deg,#ff2244,#b026ff);box-shadow:0 0 16px #ff224440;color:#fff;";
-        btnPresensi.style.cssText = "background:transparent;color:#00d4ff80;box-shadow:none;";
+        btnPenilaian.style.cssText = "background:linear-gradient(135deg,var(--bg-ff2244),var(--bg-b026ff));box-shadow:0 0 16px var(--sh-ff224440);color:var(--fg-fff);";
+        btnPresensi.style.cssText = "background:transparent;color:var(--fg-00d4ff80);box-shadow:none;";
         if(thAksi) thAksi.innerText = "Nilai & JN";
         btnTextSimpan.innerText = "Simpan Rekap Penilaian";
       }
@@ -1801,7 +1816,7 @@
 
       // Bersihkan form hanya jika guru sengaja mengganti pilihan ruang kelas baru
       document.getElementById('materi').value = '';
-      document.getElementById('jp').value = '2';
+      document.getElementById('jp').value = '3';
       // JN global tidak direset — tetap pakai nilai terakhir
       document.getElementById('catatan').value = '';
       document.getElementById('keterangan').value = '';
@@ -1812,8 +1827,8 @@
         listNamaSiswaGlobal = siswa;
         localAbsenState = {}; localNilaiState = {}; localJNState = {};
         // Pakai JN terakhir sebagai default untuk semua siswa baru dimuat
-        let savedJN = 1;
-        try { savedJN = parseInt(localStorage.getItem('presenly_jn_global')) || 1; } catch(e) {}
+        let savedJN = 3;
+        try { savedJN = parseInt(localStorage.getItem('presenly_jn_global_v2')) || 3; } catch(e) {}
         siswa.forEach((_, index) => {
           localAbsenState[index] = 'H';
           localNilaiState[index] = 80;
@@ -1848,7 +1863,7 @@
         rowElement.dataset.nis  = String(siswaObj.nis || '').toLowerCase();
         
         let aksiContainerHtml = currentTab === 'presensi' ? `
-          <div class="absen-radio-wrap" style="background:#08000f;border:1px solid #ff224420;">
+          <div class="absen-radio-wrap" style="background:var(--bg-08000f);border:1px solid var(--bd-ff224420);">
             ${['H','S','I','A','B'].map(st => `
               <label class="flex-1">
                 <input type="radio" name="master_absen_${index}" value="${st}" ${st === currentStatus ? 'checked' : ''} onchange="updateAbsenArray(${index}, '${st}')">
@@ -1858,16 +1873,16 @@
           </div>
         ` : `
           <div class="flex items-center justify-between sm:justify-center gap-2 pt-2 sm:pt-0">
-            <span class="text-xs font-bold block sm:hidden" style="color:#b026ff50;">Input Nilai:</span>
+            <span class="text-xs font-bold block sm:hidden" style="color:var(--fg-b026ff50);">Input Nilai:</span>
             <div class="flex items-center gap-2">
               <div class="flex items-center gap-1.5">
-                <input type="number" id="input_nilai_${index}" value="${currentNilai}" onclick="this.select()" oninput="updateNilaiArray(${index}, this.value)" class="cyber-input w-20 text-center font-black py-2 text-base focus:outline-none" style="color:#00d4ff;border-color:#00d4ff30;">
-                <span class="text-xs font-bold" style="color:#00d4ff40;">Poin</span>
+                <input type="number" id="input_nilai_${index}" value="${currentNilai}" onclick="this.select()" oninput="updateNilaiArray(${index}, this.value)" class="cyber-input w-20 text-center font-black py-2 text-base focus:outline-none" style="color:var(--fg-00d4ff);border-color:var(--bd-00d4ff30);">
+                <span class="text-xs font-bold" style="color:var(--fg-00d4ff40);">Poin</span>
               </div>
               <div class="flex flex-col items-center gap-0.5 shrink-0">
-                <span class="text-[9px] font-black uppercase tracking-widest" style="color:#ffe60070;">JN</span>
+                <span class="text-[9px] font-black uppercase tracking-widest" style="color:var(--fg-ffe60070);">JN</span>
                 <select id="jn_${index}" onchange="updateJNArray(${index}, this.value)"
-                  class="cyber-input font-black text-xs px-2 py-2 cursor-pointer appearance-none text-center w-12" style="color:#ffe600;border-color:#ffe60030;">
+                  class="cyber-input font-black text-xs px-2 py-2 cursor-pointer appearance-none text-center w-12" style="color:var(--fg-ffe600);border-color:var(--bd-ffe60030);">
                   <option value="1" ${currentJN==1?'selected':''}>1</option>
                   <option value="2" ${currentJN==2?'selected':''}>2</option>
                   <option value="3" ${currentJN==3?'selected':''}>3</option>
@@ -1879,8 +1894,8 @@
 
         rowElement.innerHTML = `
           <div class="col-span-5 pb-1 sm:pb-0">
-            <div class="text-sm sm:text-base font-bold tracking-wide" style="color:#e2e8f0;">${siswaObj.nama}</div>
-            <div class="text-xs font-bold mt-0.5 tracking-wider" style="color:#ffe600;text-shadow:0 0 6px #ffe60050;">NIS: ${siswaObj.nis}</div>
+            <div class="text-sm sm:text-base font-bold tracking-wide" style="color:var(--fg-e2e8f0);">${siswaObj.nama}</div>
+            <div class="text-xs font-bold mt-0.5 tracking-wider" style="color:var(--fg-ffe600);text-shadow:0 0 6px var(--sh-ffe60050);">NIS: ${siswaObj.nis}</div>
           </div>
           <div class="col-span-7">
             ${aksiContainerHtml}
@@ -1939,7 +1954,7 @@
         if (el) el.value = jn;
       });
       // Simpan JN terakhir agar bertahan saat ganti kelas
-      try { localStorage.setItem('presenly_jn_global', jn); } catch(e) {}
+      try { localStorage.setItem('presenly_jn_global_v2', jn); } catch(e) {}
       showToast('Sumatif ' + jn + ' diterapkan ke semua siswa.', 'success');
     }
 
@@ -1966,7 +1981,7 @@
 
     function initJNGlobal() {
       try {
-        let saved = localStorage.getItem('presenly_jn_global');
+        let saved = localStorage.getItem('presenly_jn_global_v2');
         if (saved && ['1','2','3'].includes(saved)) {
           document.getElementById('jnGlobal').value = saved;
         }
@@ -1991,9 +2006,9 @@
       let kelas = document.getElementById('dropdownKelas').value;
       let materi     = document.getElementById('materi').value;
       let catatan    = document.getElementById('catatan').value;
-      let jp         = parseInt(document.getElementById('jp').value) || 2;
+      let jp         = parseInt(document.getElementById('jp').value) || 3;
       let keterangan = document.getElementById('keterangan').value;
-      let jnGlobal   = parseInt(document.getElementById('jnGlobal').value) || 1;
+      let jnGlobal   = parseInt(document.getElementById('jnGlobal').value) || 3;
 
       // Sinkronkan localJNState dengan jnGlobal untuk siswa yang belum diubah manual
       if (currentTab === 'penilaian') {
@@ -2078,7 +2093,7 @@
       let rows = [
         { icon: 'class',         label: 'Kelas',    val: payload.kelas,                         color: 'text-blue-300' },
         { icon: 'menu_book',     label: 'Materi',   val: payload.materi || '-',                 color: 'text-purple-300' },
-        { icon: 'schedule',      label: 'JP',       val: (payload.jp || 2) + ' Jam Pelajaran',  color: 'text-yellow-300' },
+        { icon: 'schedule',      label: 'JP',       val: (payload.jp || 3) + ' Jam Pelajaran',  color: 'text-yellow-300' },
         { icon: 'group',         label: 'Siswa',    val: jumlahSiswa + ' orang',                color: 'text-emerald-300' },
       ];
 
@@ -3762,12 +3777,12 @@
         let thAksi = document.getElementById('thAksi');
         let btnTextSimpan = document.getElementById('btnTextSimpan');
         if (currentTab === 'presensi') {
-          btnPresensi.style.cssText = "background:linear-gradient(135deg,#ff2244,#b026ff);box-shadow:0 0 16px #ff224440;color:#fff;";
-          btnPenilaian.style.cssText = "background:transparent;color:#00d4ff80;box-shadow:none;";
+          btnPresensi.style.cssText = "background:linear-gradient(135deg,var(--bg-ff2244),var(--bg-b026ff));box-shadow:0 0 16px var(--sh-ff224440);color:var(--fg-fff);";
+          btnPenilaian.style.cssText = "background:transparent;color:var(--fg-00d4ff80);box-shadow:none;";
           if (thAksi) thAksi.innerText = "Status Presensi";
         } else {
-          btnPenilaian.style.cssText = "background:linear-gradient(135deg,#ff2244,#b026ff);box-shadow:0 0 16px #ff224440;color:#fff;";
-          btnPresensi.style.cssText = "background:transparent;color:#00d4ff80;box-shadow:none;";
+          btnPenilaian.style.cssText = "background:linear-gradient(135deg,var(--bg-ff2244),var(--bg-b026ff));box-shadow:0 0 16px var(--sh-ff224440);color:var(--fg-fff);";
+          btnPresensi.style.cssText = "background:transparent;color:var(--fg-00d4ff80);box-shadow:none;";
           if (thAksi) thAksi.innerText = "Nilai & JN";
         }
 
@@ -3798,7 +3813,7 @@
       let badge = document.createElement('div');
       badge.id = 'editModeBadge';
       badge.className = 'w-full flex items-center justify-between gap-2 mb-2 px-3 py-2 rounded-xl';
-      badge.style.cssText = 'background:#ffb02015;border:1px solid #ffb02040;';
+      badge.style.cssText = 'background:var(--bg-ffb02015);border:1px solid var(--bd-ffb02040);';
       badge.innerHTML = `
         <span class="text-[10px] font-black text-amber-300 flex items-center gap-1.5">
           <span class="material-icons-sharp text-xs">edit</span>
@@ -3881,6 +3896,20 @@
         showToast('Gagal menghapus jurnal: ' + err.message, 'error');
       }).hapusJurnal(j.kelas, j.tanggalRaw, j.materi);
     }
+
+    // ── Mode terang / gelap ──
+    function pasangIkonTema() {
+      const terang = document.documentElement.classList.contains('light');
+      const ikon = document.getElementById('ikonTema');
+      ikon.textContent = terang ? 'dark_mode' : 'light_mode';
+      ikon.style.color = terang ? '#4f46e5' : '#ffe600';
+    }
+    function toggleTema() {
+      const terang = document.documentElement.classList.toggle('light');
+      try { localStorage.setItem('presenly_theme', terang ? 'light' : 'dark'); } catch(e) {}
+      pasangIkonTema();
+    }
+    pasangIkonTema();
   </script>
 </body>
 </html>
